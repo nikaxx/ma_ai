@@ -1,7 +1,10 @@
 # Script for testing full size images
 # from the dataset prepared for AICrowd challenge 
-# all the cropped images should be clasified as insect 
+# all the full size images should be clasified as insect 
 # with image that has a bounding box 
+# We pretend to be the challenge participants 
+# and we would like to make a submission file
+# with our AIMA solution
 
 import torch
 import os
@@ -217,7 +220,7 @@ def write_row_to_csv(row):
 root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/challenge_23v0.1-rc_baseline_full/private_test/"
 
 # path to transformed images
-root_images = root_dataset + "cropped_images/"
+root_images = root_dataset + "images/"
 
 # path mosquito_labels folder
 species_labels = root_dataset + "labels/"
@@ -246,10 +249,7 @@ class_labels = {
     "anopheles":            2,
     "culex":                3,
     "culiseta":             4,
-    "japonicus-koreicus":   5,
-    "other_species":        6,
-    "xblurred":             7,
-    "off_topic":            -1
+    "japonicus-koreicus":   5
 }
 
 #'classes': ['insect', 'not-insect'],
