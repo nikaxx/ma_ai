@@ -170,3 +170,4 @@ cython_debug/
 .AI/bin/python3
 .AI/bin/python3.10
 .AI/pyvenv.cfg
+.AI
