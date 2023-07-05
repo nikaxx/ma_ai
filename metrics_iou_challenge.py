@@ -66,10 +66,10 @@ csv_gt_root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations
 csv_gt_file_name = "private_test.csv"
 
 # path to predicted values csv
-csv_pred_root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/challenge_yolov5/private_test/"
+csv_pred_root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/challenge_23v0.1-rc_baseline_full/private_test/"
 
 # path to csv file with predicted values
-csv_pred_file_name = "baseline_predicted_results_v2.csv"
+csv_pred_file_name = "baseline_predicted_results.csv"
 
 
 # loading ground truth csv to dataframe
