@@ -171,3 +171,6 @@ cython_debug/
 .AI/bin/python3.10
 .AI/pyvenv.cfg
 .AI
+
+# yolov5 folder
+yolov5
