@@ -1,6 +1,11 @@
 # Script for testing trained model
 # of yolov5 against photos
 # updated for the AICrowd challenge 
+# clone YOLOv5 and install dependencies
+# git clone https://github.com/ultralytics/yolov5  # clone repo
+# cd yolov5
+# pip install -qr requirements.txt # install dependencies
+
 
 # Install and Import Dependencies
 import torch
@@ -139,8 +144,8 @@ def write_row_to_csv(row):
 # path to upladed set of photos or to a single photo
 root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/challenge_23v0.1-rc_baseline_full/private_test/"
 
-# path to transformed images
-root_images = root_dataset + "images/"
+# path to chosen images images
+root_images = root_dataset + "temp_images/"
 
 # path mosquito_labels folder
 # species_labels = root_dataset + "labels/"
