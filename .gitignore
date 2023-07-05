@@ -173,7 +173,7 @@ cython_debug/
 .AI
 
 # yolov5 folder
-yolov5
+#yolov5
 
 # yolov5 runs folder
 runs
