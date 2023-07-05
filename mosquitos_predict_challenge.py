@@ -84,7 +84,7 @@ def write_row_to_csv(row):
 
 
 # path to dataset
-root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/challenge_yolov5/public_test/"
+root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/challenge_23v0.1-rc_baseline_full/private_test/"
 
 # path to transformed images
 root_images = root_dataset + "images/"
@@ -93,11 +93,11 @@ root_images = root_dataset + "images/"
 species_labels = root_dataset + "labels/"
 
 # path to csv
-csv_root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/challenge_23v0.1-rc_baseline_full/public_test/"
+csv_root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/challenge_23v0.1-rc_baseline_full/private_test/"
 
 # path to csv file with list of all desired images
 # checking if the file exists
-csv_file_name = "public_test.csv"
+csv_file_name = "private_test.csv"
 
 # loading prodTest1.csv to dataframe
 my_csv_file_path = os.path.join(csv_root_dataset, csv_file_name)
