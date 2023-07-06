@@ -30,12 +30,12 @@ class_labels = {
 }
 
 # path to result csv
-csv_results_root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/challenge_yolov5/private_test/"
+csv_results_root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/challenge_23v0.1-rc_baseline_full/private_test/"
 #csv_results_root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/challenge_yolov5/public_test/"
 
 # path to csv file with results
 #csv_results_file_name = "results_challenge.csv"
-csv_results_file_name = "results_challenge_v2.csv"
+csv_results_file_name = "results_challenge.csv"
 
 
 # loading results csv to dataframe
@@ -179,3 +179,6 @@ ax.yaxis.set_ticklabels(display_labels)
 ax.set_title("Confusion Matrix for the yolov5 detection and classification model", fontsize=14, pad=20)
 
 plt.show()
+
+print(f'Macro-averaged F1 score:        {macro_f1score}')
+print(f'Mean IoU:                       {mean_iou}')
