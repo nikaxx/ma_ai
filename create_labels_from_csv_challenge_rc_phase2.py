@@ -4,12 +4,14 @@
 # with notation
 # One row per object
 # Each row is class x_center y_center width height format.
+# Adjusted to create labels especially for 
+# second phase of Mosquito Alert 2023
+# AICrowd challenge 
 # Box coordinates must be in normalized xywh format (from 0 - 1). 
 # If your boxes are in pixels, divide x_center and width by image width, 
 # and y_center and height by image height.
 # Class numbers are zero-indexed (start from 0).
-# 7 images are missing (could not found them or copy from server)
-# csv contains 3206 images
+# csv contains 2835 images
 # folder with downloaded oryginals has 3199 images
 # https://github.com/ultralytics/yolov5/wiki/Train-Custom-Data
 # as for now the csv with data info is prepared 
@@ -55,9 +57,11 @@ def get_image_shape(original_image):
 # from dataframe by raw_image_file_name
 def prepare_image_information(image_id):
     info = ""
-    full_transormed_name = original_image
-    image_data =  labels_df.loc[labels_df['img_fName'] == full_transormed_name]
-    image_class = image_data['class_label'].values[0]
+    # extension = ".jpeg"
+    # # Add the extension to the filename
+    # filename_with_extension = image_id + extension
+    image_data =  labels_df.loc[labels_df['photofName'] == image_id]
+    image_class = image_data['aimaClass'].values[0]
     x_tl = float(image_data['bbx_xtl'].values[0])
     y_tl = float(image_data['bbx_ytl'].values[0])
     x_br = float(image_data['bbx_xbr'].values[0])
@@ -94,6 +98,11 @@ root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/challe
 
 # path to images
 root_images = root_dataset + "images/"
+
+# create lables folder inside root folder
+labels_folder = os.path.join(root_dataset, "labels")
+if not os.path.exists(labels_folder):
+    os.makedirs(labels_folder)
 
 # path to annotations
 root_annots = root_dataset + "labels/"
