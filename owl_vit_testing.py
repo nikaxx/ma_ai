@@ -113,10 +113,10 @@ labels = logits.indices.cpu().detach().numpy()
 boxes = outputs["pred_boxes"][0].cpu().detach().numpy()
 
 plot_predictions(input_image, text_queries, scores, boxes, labels)
-plt.show()
+#plt.show()
 
 # Batch processing
-
+print("\nBatch processing")
 # Download the coffee mug image
 image = skimage.data.coffee()
 image = Image.fromarray(np.uint8(image)).convert("RGB")
@@ -125,7 +125,7 @@ image = Image.fromarray(np.uint8(image)).convert("RGB")
 #image.show()
 
 # Preprocessing
-images = [skimage.data.astronaut(), skimage.data.cofee()]
+images = [skimage.data.astronaut(), skimage.data.coffee()]
 images = [Image.fromarray(np.uint8(img)).convert("RGB") for img in images]
 
 # Nexted list of text queries to search each image for
@@ -134,6 +134,7 @@ text_queries = [["human face", "rocket", "nasa badge", "star-spangled banner"], 
 # Process image and text inputs
 inputs = processor(text=text_queries, images=images, return_tensors="pt").to(device)
 
+print(f"\n")
 # Print input names and shapes
 for key, val in inputs.items():
     print(f"{key}: {val.shape}")
@@ -159,3 +160,18 @@ print("\nVision model outputs")
 for k, val in outputs.vision_model_output.items():
     print(f"{k}: shape of {val.shape}")
 
+# Let's plot the prediction for the second image
+image_idx = 1
+image_size = model.config.vision_config.image_size
+image = mixin.resize(images[image_idx], image_size)
+input_image = np.asarray(image).astype(np.float32) / 255.0
+
+# Threshold to eliminate low probability predictions
+score_thresholds = 0.1
+
+# Get prediction logits
+logits = torch.max(outputs["logits"][image_idx], dim=-1)
+scores = torch.sigmoid(logits.values).cpu().detach().numpy()
+
+plot_predictions(input_image, text_queries[image_idx], scores, boxes, labels)
+plt.show()
