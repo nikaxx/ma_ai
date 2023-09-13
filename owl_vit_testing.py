@@ -124,3 +124,38 @@ image = Image.fromarray(np.uint8(image)).convert("RGB")
 
 #image.show()
 
+# Preprocessing
+images = [skimage.data.astronaut(), skimage.data.cofee()]
+images = [Image.fromarray(np.uint8(img)).convert("RGB") for img in images]
+
+# Nexted list of text queries to search each image for
+text_queries = [["human face", "rocket", "nasa badge", "star-spangled banner"], ["coffe mug", "spoon", "plate"]]
+
+# Process image and text inputs
+inputs = processor(text=text_queries, images=images, return_tensors="pt").to(device)
+
+# Print input names and shapes
+for key, val in inputs.items():
+    print(f"{key}: {val.shape}")
+
+#image.show()
+#**Note:** Notice the size of the `input_ids `and `attention_mask` 
+# is `[batch_size * num_max_text_queries, max_length]`. 
+# Max_length is set to 16 for all OWL-ViT models.
+
+# Get predictions
+with torch.no_grad():
+    outputs = model(**inputs)
+
+for k, val in outputs.items():
+    if k not in {"text_model_output", "vision_model_output"}:
+        print(f"{k}: shape of {val.shape}")
+
+print("\nText model output")
+for k, val in outputs.text_model_output.items():
+    print(f"{k}: shape of {val.shape}")
+
+print("\nVision model outputs")
+for k, val in outputs.vision_model_output.items():
+    print(f"{k}: shape of {val.shape}")
+
