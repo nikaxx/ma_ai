@@ -15,7 +15,7 @@ from PIL import Image
 from transformers import OwlViTProcessor, OwlViTForObjectDetection
 from transformers.image_utils import ImageFeatureExtractionMixin
 
-def plot_predictions(input_image, text_queries, scores, boxes, lables):
+def plot_predictions(input_image, text_queries, scores, boxes, labess):
     fig, ax = plt.subplots(1, 1. figsize=(8,8))
     ax.imshow(input_image, extent=(0, 1, 1, 0))
     ax.set_axis_off()
@@ -100,3 +100,5 @@ scores = torch.sigmoid(logits.values).cpu().detach().numpy()
 # Get prediction labels and boundary boxes
 labels = logits.indices.cpu().detach().numpy()
 boxes = outputs["pred_boxes"][0].cpu().detach().numpy()
+
+plt.show()
