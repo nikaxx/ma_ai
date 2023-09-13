@@ -114,3 +114,13 @@ boxes = outputs["pred_boxes"][0].cpu().detach().numpy()
 
 plot_predictions(input_image, text_queries, scores, boxes, labels)
 plt.show()
+
+# Batch processing
+
+# Download the coffee mug image
+image = skimage.data.coffee()
+image = Image.fromarray(np.uint8(image)).convert("RGB")
+# image
+
+#image.show()
+
