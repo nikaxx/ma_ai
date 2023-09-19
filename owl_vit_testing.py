@@ -121,7 +121,6 @@ print("\nBatch processing")
 image = skimage.data.coffee()
 image = Image.fromarray(np.uint8(image)).convert("RGB")
 # image
-
 #image.show()
 
 # Preprocessing
@@ -129,7 +128,7 @@ images = [skimage.data.astronaut(), skimage.data.coffee()]
 images = [Image.fromarray(np.uint8(img)).convert("RGB") for img in images]
 
 # Nexted list of text queries to search each image for
-text_queries = [["human face", "rocket", "nasa badge", "star-spangled banner"], ["coffe mug", "spoon", "plate"]]
+text_queries = [["human face", "rocket", "nasa badge", "star-spangled banner"], ["coffee mug", "spoon", "plate"]]
 
 # Process image and text inputs
 inputs = processor(text=text_queries, images=images, return_tensors="pt").to(device)
@@ -172,6 +171,10 @@ score_thresholds = 0.1
 # Get prediction logits
 logits = torch.max(outputs["logits"][image_idx], dim=-1)
 scores = torch.sigmoid(logits.values).cpu().detach().numpy()
+
+# Get prediction labels and boundary boxes
+labels = logits.indices.cpu().detach().numpy()
+boxes = outputs["pred_boxes"][image_idx].cpu().detach().numpy()
 
 plot_predictions(input_image, text_queries[image_idx], scores, boxes, labels)
 plt.show()
