@@ -11,6 +11,8 @@ import skimage
 import numpy as np
 import torch
 import matplotlib.pyplot as plt
+from matplotlib import rcParams
+import requests
 from PIL import Image
 from transformers import OwlViTProcessor, OwlViTForObjectDetection
 from transformers.image_utils import ImageFeatureExtractionMixin
@@ -147,6 +149,7 @@ for key, val in inputs.items():
 with torch.no_grad():
     outputs = model(**inputs)
 
+print(f"\n")
 for k, val in outputs.items():
     if k not in {"text_model_output", "vision_model_output"}:
         print(f"{k}: shape of {val.shape}")
@@ -177,4 +180,110 @@ labels = logits.indices.cpu().detach().numpy()
 boxes = outputs["pred_boxes"][image_idx].cpu().detach().numpy()
 
 plot_predictions(input_image, text_queries[image_idx], scores, boxes, labels)
+plt.show()
+
+# Post-processing model predictions
+# Notice how we printed the output predictions on 
+# the resized input image. This is because OWL-ViT 
+# outputs normalized box coordinates in `[cx, cy, w, h]` 
+# format assuming a fixed input image size. 
+# We can use the `OwlViTProcessor`'s convenient post_process() 
+# method to convert the model outputs to a COCO API format 
+# and retrieve rescaled coordinates (with respect to the original image sizes) 
+# in `[x0, y0, x1, y1]` format.
+
+# Target image sizes (height, width) to rescale box predictions [batch_size, 2]
+target_sizes = torch.Tensor([img.size[::-1] for img in images]).to(device)
+
+# Convert outputs (bounding boxes and class logits) to COCO API
+results = processor.post_process(outputs=outputs, target_sizes=target_sizes)
+
+# Loop over predictions for each image in the batch 
+for i in range(len(images)):
+    print(f"\nProcessing image {i}")
+    text = text_queries[i]
+    boxes, scores, labels = results[i]["boxes"], results[i]["scores"], results[i]["labels"]
+
+    score_thresholds = 0.1
+    for box, score, label in zip(boxes, scores, labels):
+        box = [round(i, 2) for i in box.tolist()]
+
+        if score >= score_thresholds:
+            print(f"Detected {text[label]} with confidence {round(score.item(), 3)} at location {box}")
+
+# Bonus: one-shot / image-guided object detection
+# Instead of performing zero-shot detection with text inputs, 
+# we can use the OwlViTForObjectDetection.image_guided_detection() 
+# method to query an input image with a query / example image 
+# and detect similar looking objects. 
+# To do this, we simply pass in query_images instead of text
+#  to the processor to get the query_pixel_values. 
+# Note that, unlike text input, OwlViTProcessor expects 
+# one query image per target image we'd like to query for similar objects. 
+# We will also see that the output and post-processing 
+# of one-shot object detection is very similar to 
+# the zero-shot / text-guided detection.
+
+# Let's try this out by querying an image with cats with another random cat image.
+# For this part of the demo, we will perform image-guided object detection, 
+# post-process the results and display the predicted boundary boxes 
+# on the original input image using OpenCV.
+
+# Set figure size
+#%matplotlib inline
+rcParams['figure.figsize'] = 11, 8
+
+# Input image
+url = "http://images.cocodataset.org/val2017/000000039769.jpg"
+image = Image.open(requests.get(url, stream=True).raw)
+target_sizes = torch.Tensor([image.size[::-1]])
+
+# Query image 
+query_url = "http://images.cocodataset.org/val2017/000000058111.jpg"
+query_image = Image.open(requests.get(query_url, stream=True).raw)
+
+# Display input image and query image
+fig, ax = plt.subplots(1,2)
+ax[0].imshow(image)
+ax[1].imshow(query_image)
+
+plt.show()
+
+# Process input and query image
+inputs = processor(images=image, query_images=query_image, return_tensors="pt").to(device)
+
+print(f"\n")
+# Print input names and shapes
+for key, val in inputs.items():
+    print(f"{key}: {val.shape}")
+
+# Get predictions
+with torch.no_grad():
+    outputs = model.image_guided_detection(**inputs)
+
+for k, val in outputs.items():
+    if k not in {"text_model_output", "vision_model_output"}:
+        print(f"{k}: shape of {val.shape}")
+
+print("\nVision model outputs")
+for k, val in outputs.vision_model_output.items():
+    print(f"{k}: shape of {val.shape}")
+
+img = cv2.cvtColor(np.array(image), cv2.COLOR_BGR2RGB)
+outputs.logits = outputs.logits.cpu()
+outputs.target_pred_boxes = outputs.target_pred_boxes.cpu()
+
+results = processor.post_process_image_guided_detection(outputs=outputs, threshold=0.6, nms_threshold=0.3, target_sizes=target_sizes)
+boxes, scores = results[0]["boxes"], results[0]["scores"]
+
+# Draw predicted bounding boxes
+for box, score in zip(boxes, scores):
+    box = [int(i) for i in box.tolist()]
+
+    img = cv2.rectangle(img, box[:2], box[2:], (255,0,0), 5)
+    if box[3] + 25 > 768:
+        y = box[3] - 10
+    else:
+        y = box[3] + 25
+plt.imshow(img[:,:,::-1])
 plt.show()
