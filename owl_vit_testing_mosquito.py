@@ -78,7 +78,7 @@ if torch.cuda.is_available():
 else:
     device = torch.device("cpu")
 print(f"device: {device}") 
-# Print response: "device: cpu"
+# Printed response: "device: cpu"
 
 # Process image and text inputs
 inputs = processor(text=text_queries, images=image3, return_tensors="pt").to(device)
