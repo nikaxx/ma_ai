@@ -70,6 +70,9 @@ image3 = Image.fromarray(np.uint8(image3)).convert("RGB")
 image3.show()
 
 # Text queries to search the image for
+
+# test on queries containing "spider" word 
+# text_queries = ["mosquito", "insect", "spider"]
 text_queries = ["mosquito", "insect"]
 
 # Use GPU if available

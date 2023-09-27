@@ -19,7 +19,11 @@ model = OwlViTForObjectDetection.from_pretrained("google/owlvit-base-patch32")
 #http://webserver.mosquitoalert.com/media/tigapics/f8b7575c-f497-450f-bd93-9c329b1d85e4.jpg
 url = "http://webserver.mosquitoalert.com/media/tigapics/f8b7575c-f497-450f-bd93-9c329b1d85e4.jpg"
 image = Image.open(requests.get(url, stream=True).raw)
+
+# test on queries containing "spider" word 
+# texts = [["a photo of a mosquito", "a photo of a spider"]]
 texts = [["a photo of a mosquito", "a photo of a insect"]]
+# texts = [["a photo of a spider", "a photo of a insect"]]
 inputs = processor(text=texts, images=image, return_tensors="pt")
 outputs = model(**inputs)
 
