@@ -26,7 +26,7 @@ def plot_predictions(input_image, text_queries, scores, boxes, labels):
     ax.set_axis_off()
 
     for score, box, label in zip(scores, boxes, labels):
-        if score < score_thresholds:
+        if score < score_threshold:
             continue
 
         cx, cy, w, h = box
@@ -61,8 +61,6 @@ image2 = imread("/home/monika/Documents/tempImages/coffee.png")
 #imshow(image2)
 # plt.show()
 
-# threshold to eliminate low probability predictions
-score_thresholds = 0.1
 
 # Text queries to search the image for
 # text_queries = ["mosquito", "insect"]
@@ -120,6 +118,10 @@ score_threshold = 0.1
 
 mixin = ImageFeatureExtractionMixin()
 
+# We printed the output predictions on the resized input image
+# OWL-ViT outputs normalized box coordinates in [cx, cy, w, h]
+# format assuming a fixed input image size
+
 # Loop over images
 for i in range(len(images)):
     image_idx = i
@@ -137,3 +139,26 @@ for i in range(len(images)):
 
     plot_predictions(input_image, text_queries[image_idx], scores, boxes, labels)
     plt.show()
+
+# Post-processing model predictions
+# OWLVitProcessor post_process() method convert the model outputs to a COCO API format 
+# and retrieve rescaled coordinates (with respect to the original image sizes)
+# in [x0, y0, x1, y1] format
+
+# Target image sizes (height, width) to rescale box predictions [batch_size, 2]
+target_sizes = torch.Tensor([img.size[::-1] for img in images]).to(device)
+
+# Convert outputs (bounding boxes and class logits) to COCO API
+results = processor.post_process(outputs=outputs, target_sizes= target_sizes)
+
+# Loop over predictions for each image in the batch
+for i in range(len(images)):
+    print(f"\nProcessing image {i}")
+    text = text_queries[i]
+    boxes, scores, labels = results[i]["boxes"], results[i]["scores"], results[i]["labels"]
+
+    for box, score, label in zip(boxes, scores, labels):
+        box = [round(i, 2) for i in box.tolist()]
+
+        if score >= score_threshold:
+            print(f"Detected {text[label]} with confidence {round(score.item(), 3)} at location {box}")
