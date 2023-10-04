@@ -90,7 +90,7 @@ def create_text_file(image_id, image_information):
 
 # path to dataset
 #root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/goldQ_2023_v2/ma/"
-root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/challenge_23v0.1-rc_baseline_full/private_test/"
+root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/challenge_phase1_owl_vit_testing/public_train10/"
 
 # path to images
 root_images = root_dataset + "images/"
@@ -106,7 +106,7 @@ print(f"Total images: {len(all_images)}")
 
 # path to csv file with list of all desired images
 # checking if the file exists
-labels_file_name = "private_test.csv"
+labels_file_name = "public_train10.csv"
 
 # loading results_ma.csv to dataframe
 labels_file_path = os.path.join(root_dataset, labels_file_name)
