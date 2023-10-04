@@ -21,6 +21,7 @@ from timeit import default_timer as timer
 from difflib import SequenceMatcher
 import glob
 from IPython.display import Image, display
+import pandas as pd
 
 try:
     from PIL import Image
@@ -31,7 +32,13 @@ except ImportError:
 # neural network getting bounding boxes
 
 def detect_objects(oryginal_image):
-    image_information = {}
+    #image_information = {}
+
+    # Create empty DataFrame
+    #               xtl     ytl   xbr   ybr     score       label
+    COLUMN_NAMES=['xmin','ymin','xmax','ymax','confidence','name']
+    result_df = pd.DataFrame(columns=COLUMN_NAMES)
+    
     image = imread(oryginal_image)
     image = Image.fromarray(np.uint8(image)).convert("RGB")
 
@@ -46,29 +53,29 @@ def detect_objects(oryginal_image):
     with torch.no_grad():
         outputs = model(**inputs)
 
-    print(f"\n")
-    for k, val in outputs.items():
-        if k not in {"text_model_output", "vision_model_output"}:
-            print(f"{k}: shape of {val.shape}")
+    # print(f"\n")
+    # for k, val in outputs.items():
+    #     if k not in {"text_model_output", "vision_model_output"}:
+    #         print(f"{k}: shape of {val.shape}")
 
-    print("\nText model outputs")
-    for k, val in outputs.text_model_output.items():
-        print(f"{k}: shape of {val.shape}")
+    # print("\nText model outputs")
+    # for k, val in outputs.text_model_output.items():
+    #     print(f"{k}: shape of {val.shape}")
 
-    print("\nVision model outputs")
-    for k, val in outputs.vision_model_output.items():
-        print(f"{k}: shape of {val.shape}")
+    # print("\nVision model outputs")
+    # for k, val in outputs.vision_model_output.items():
+    #     print(f"{k}: shape of {val.shape}")
     
-    # Get prediction logits
-    logits = torch.max(outputs["logits"][0], dim=-1)
-    scores = torch.sigmoid(logits.values).cpu().detach().numpy()
+    # # Get prediction logits
+    # logits = torch.max(outputs["logits"][0], dim=-1)
+    # scores = torch.sigmoid(logits.values).cpu().detach().numpy()
 
-    # Get prediction labels and boundary boxes
-    labels = logits.indices.cpu().detach().numpy()
-    boxes = outputs["pred_boxes"][0].cpu().detach().numpy()
+    # # Get prediction labels and boundary boxes
+    # labels = logits.indices.cpu().detach().numpy()
+    # boxes = outputs["pred_boxes"][0].cpu().detach().numpy()
 
     # Target image sizes (height, width) to rescale box predictions [batch_size, 2]
-    target_sizes = torch.Tensor([img.size[::-1] for img in images]).to(device)
+    target_sizes = torch.Tensor([image.size[::-1]])
 
     # Convert outputs (bounding boxes and class logits) to COCO API
     results = processor.post_process(outputs=outputs, target_sizes=target_sizes)
@@ -76,31 +83,42 @@ def detect_objects(oryginal_image):
     # Loop over predictions for each image in the batch 
 
     print(f"\nProcessing image")
-    boxes, scores, labels = results["boxes"], results["scores"], results["labels"]
+    i = 0 
+    text = text_queries[i]
+    boxes, scores, labels = results[i]["boxes"], results[i]["scores"], results[i]["labels"]
 
     for box, score, label in zip(boxes, scores, labels):
         box = [round(i, 2) for i in box.tolist()]
 
         if score >= score_thresholds:
-            print(f"Detected {text_queries[label]} with confidence {round(score.item(), 3)} at location {box}")
+            label_value = text[label]
+            score_value = round(score.item(), 3)
+            print(f"Detected {label_value} with confidence {score_value} at location {box}")
+            # Add Row to DataFrame
+            list_row = [box[0], box[1], box[2], box[3], score_value, label_value]
+            result_df.loc[len(result_df)] = list_row
 
-
-
-
-    # result = yolov5_model(image)
-    # result_df = result.pandas().xyxy[0]
-    # if result_df.empty:
-    #     print('No results from yolov5 model!')
+    if result_df.empty:
+        print('No results from OWL-ViT model!')
     # else:
     #     image_information = result_df.to_dict()
-    # # for detection in result:
-    # #     text =   detection[1][0]
-    # #     lines += text + "\n"
+        #print(result_df)
 
-    # # uncomment if you want to see or /and save the images of mosquito and bboxes and probalility
-    # # result.show()
-    # result.save()
-    return image_information
+# yolov5 results_df example:
+
+#           xmin         ymin         xmax        ymax  confidence  class   name
+# 0  1392.732422  2125.708496  1763.091797  2602.24707    0.846915      3  culex
+
+# OWL-ViT example
+
+#      xmin    ymin    xmax    ymax  confidence    name
+# 0  278.64  564.61  650.68  907.28       0.716  insect
+
+    # uncomment if you want to see or /and save the images of mosquito and bboxes and probalility
+    # TODO fix it for OWL-ViT model
+    # result.show()
+
+    return result_df
 
 
 # threshold to eliminate low probability predictions
@@ -110,7 +128,9 @@ score_thresholds = 0.1
 # Text queries to search the image for
 # text_queries = ["mosquito", "insect"]
 # text_queries = [["mosquito", "insect", "a photo of a mosquito", "a photo of a insect"]]
-text_queries = ["mosquito", "insect", "a photo of a mosquito", "a photo of a insect"]
+#text_queries = [["mosquito", "insect", "a photo of a mosquito", "a photo of a insect"]]
+text_queries = [["insect"]]
+
 
 # Use GPU if available
 if torch.cuda.is_available():
@@ -175,7 +195,7 @@ class_labels = {
     "japonicus/koreicus": 5
 }
 
-
+start = timer()
 
 # iterate over images in
 # root_images directory
@@ -191,30 +211,70 @@ for original_image in all_images:
             print(f'You are watching: {original_image}')
             # detecting object by OWL-ViT model
             predictedInformation = detect_objects(original_image_file)
-            mosquito_class_name_predicted = ""
-            mosquito_class_number_predicted = ""
-            mosquito_class_confidence = ""
-            mosquito_class_bbox = [0, 0, 0, 0]
+            object_name = ""
+            object_confidence = ""
+            # object_bbox = [0, 0, 0, 0]
+            object_xmin = 0
+            object_ymin = 0
+            object_xmax = 0
+            object_ymax = 0
 
-            # if predictedInformation:
-            #     mosquito_class_name_predicted = extract_predicted_mosquito_class_name(predictedInformation)
-            #     mosquito_class_number_predicted = extract_predicted_mosquito_class_number(predictedInformation)
-            #     mosquito_class_confidence = extract_predicted_mosquito_class_confidence(predictedInformation)
-            #     mosquito_class_bbox = extract_predicted_mosquito_bbox(predictedInformation)
-                
-            #print(f"Predicted mosquito class: {mosquito_class_name_predicted} with {float(mosquito_class_confidence):.2f} confidence score.")
-            #print(mosquito_class_name_predicted)
-            #  bbox = [xmin, ymin, xmax, ymax]
-            row = [original_image, mosquito_class_name_predicted, mosquito_class_number_predicted, mosquito_class_confidence, 
-                   mosquito_class_bbox[0], mosquito_class_bbox[1], mosquito_class_bbox[2], mosquito_class_bbox[3]]
-            rows.append(row)
+            if not predictedInformation.empty:
+                # itareate through the amount of detected objects
+                df_predictedInformation = predictedInformation.reset_index()  # make sure indexes pair with number of rows
+                for index, row in df_predictedInformation.iterrows():
+                    print(row['xmin'], row['confidence'])
+                    # COLUMN_NAMES=['xmin','ymin','xmax','ymax','confidence','name']
+
+                    #  bbox = [xmin, ymin, xmax, ymax]
+                    object_xmin = row['xmin']
+                    object_ymin = row['ymin']
+                    object_xmax = row['xmax']
+                    object_ymax = row['ymax']
+  
+                    object_name = row['name']
+                    object_confidence = row['confidence']
+
+                    created_labels_counter += 1
+                    #print(f"Predicted mosquito class: {mosquito_class_name_predicted} with {float(mosquito_class_confidence):.2f} confidence score.")
+                    #print(mosquito_class_name_predicted)
+               
+                    # create a row for each object detected
+                    row = [original_image, object_name, object_confidence, 
+                        object_xmin, object_ymin, object_xmax, object_ymax]
+                    rows.append(row)
             print(f"Finished file reading, file {original_image} read correctly!")
 
     except Exception as e:
         print(f'Unable to process file: {original_image}!')
         print(f'Exception: {e}!')
-
-
+end = timer()
+# counting how many percentage of mosquito_class have been recognized properly
+if (counter):
+    corr_percentage = counter / labels_counter * 100
 print(f'Correctly created labels: {created_labels_counter} from {len(all_images)} images')
 
+# create a csv file to write results of yolov5 classification
+# checking if the file exists
+csv_file_name = "results_OWL_ViT.csv"
+destinationPath = root_dataset + "/" + csv_file_name
+my_csv_file = Path(destinationPath)
+if not my_csv_file.is_file():
+    with open(destinationPath, 'w', encoding="utf-8") as f:
+        f.close()
 
+header = ["image_name", "predicted_object_name", "confidence_score", "xmin", "ymin", "xmax", "ymax"]
+# create columns in csv files
+if os.path.getsize(my_csv_file) == 0:
+    with open(my_csv_file, "w", encoding="utf-8") as f:
+        wr = csv.writer(f)
+        wr.writerow(header)
+        try:
+            for row in rows:
+                wr.writerow(row)
+        except Exception as e:
+            print(f'Unable to process row: {row}!')
+            print(f'Exception: {e}!')
+
+print(f'end: {end} - start: {start} = {end - start} (time in seconds)')
+# print(end - start)
