@@ -65,7 +65,7 @@ processor = OwlViTProcessor.from_pretrained("google/owlvit-base-patch32")
 score_thresholds = 0.1
 
 # Text queries to search the image for
-# text_queries = ["mosquito", "insect"]
+text_queries1 = ["mosquito", "insect"]
 text_queries = [["mosquito", "insect"], ["mosquito", "insect"]]
 
 # Use GPU if available
@@ -78,11 +78,13 @@ print(f"device: {device}")
 
 # first image of a mosquito
 image3 = imread("/home/monika/challenge_23_v1/images/0140ec35-65d8-4906-a111-8084bc3d2060.jpeg")
+# image3 = imread("/home/monika/datasets_not_sync/datasets_for_manipulations/challenge_phase1_owl_vit_testing/public_train10/images/0000c8c4-e87a-44b8-84d4-8bebcf75645c.jpeg")
 # image3 = Image.fromarray(np.uint8(image3)).convert("RGB")
 # image3.show()
 
 # second image of a mosquito
 image4 = imread("/home/monika/challenge_23_v1/images/019d3740-481b-4198-80d1-a668dcb4df4f.jpeg")
+#image4 = imread("/home/monika/datasets_not_sync/datasets_for_manipulations/challenge_phase1_owl_vit_testing/public_train10/images/000266e4-6032-4bc2-a063-2a544faa97d5.jpeg")
 # image4 = Image.fromarray(np.uint8(image4)).convert("RGB")
 # image4.show()
 
@@ -139,7 +141,7 @@ for i in range(len(images)):
     labels = logits.indices.cpu().detach().numpy()
     boxes = outputs["pred_boxes"][image_idx].cpu().detach().numpy()
 
-    plot_predictions(input_image, text_queries[image_idx], scores, boxes, labels)
+    plot_predictions(input_image, text_queries1, scores, boxes, labels)
     plt.show()
 
 # Post-processing model predictions
