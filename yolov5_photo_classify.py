@@ -61,6 +61,7 @@ def classify_image(image):
 
     # uncomment if you want to see or /and save the images of mosquito and bboxes and probalility
     # result.show()
+    print(result_df)
     result.save()
     return image_information
 
