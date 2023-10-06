@@ -128,9 +128,9 @@ score_thresholds = 0.1
 # Text queries to search the image for
 # text_queries = ["mosquito", "insect"]
 # text_queries = [["mosquito", "insect", "a photo of a mosquito", "a photo of a insect"]]
-#text_queries = [["mosquito", "insect", "a photo of a mosquito", "a photo of a insect"]]
+# text_queries = [["mosquito", "insect", "a photo of a mosquito", "a photo of a insect"]]
+# text_queries = [["mosquito"]]
 text_queries = [["insect"]]
-
 
 # Use GPU if available
 if torch.cuda.is_available():
@@ -142,7 +142,8 @@ print(f"device: {device}")
 
 
 # path to dataset
-root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/challenge_phase1_owl_vit_testing/public_train10/"
+#root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/challenge_phase1_owl_vit_testing/public_train10/"
+root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/challenge_phase1_owl_vit_testing/public_train/"
 
 # path to images
 root_images = root_dataset + "images/"
