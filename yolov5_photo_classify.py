@@ -181,6 +181,13 @@ trained_model_pretrained = "/home/monika/Documents/models/exp11_yolov5_baseline/
 #yolov5_model  source='local' device='cpu' 
 yolov5_model = torch.hub.load('ultralytics/yolov5', 'custom', path = trained_model_pretrained, force_reload = True)
 
+# TODO check loading from local source
+# yolov5_model = torch.hub.load('ultralytics/yolov5', 'custom', path = trained_model_pretrained, force_reload=True, source='local')
+
+                                
+
+
+
 # after succesfull loading should have info like that:
 # Downloading: "https://github.com/ultralytics/yolov5/zipball/master" to /home/monika/.cache/torch/hub/master.zip
 # YOLOv5 🚀 2023-6-7 Python-3.10.6 torch-2.0.0+cu117 CPU
