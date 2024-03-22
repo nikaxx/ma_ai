@@ -8,30 +8,14 @@ import os
 import shutil
 from pathlib import Path
 import pandas as pd
+import csv
 
-# get key from dictionary by given value 
-def get_key_by_value_dict(expert_class):
-    found_key = None
-    for key, value in class_labels.items():
-        if expert_class == value:
-            found_key = key
-    return found_key
-
-
-def copy_image(original_image_file):
-
-    # copy image file
-    #head_file_image, tail_file_image = os.path.split(original_image_file)
-    images_destination_folder = os.path.join(albopictus_images)
+# copy image to the designated folder
+def copy_image(original_image_file, image_class_name):
+    if image_class_name == "japonicus/koreicus":
+        image_class_name = image_class_name.replace("/", "_") 
+    images_destination_folder = os.path.join(root_dataset, image_class_name)
     shutil.copy(original_image_file, images_destination_folder)
-
-# find exi if orientation metadata of an image
-def is_image_species_of_interest(mosquito_class_coded):
-    species = False
-    class_array = [1]
-    if mosquito_class_coded in class_array:
-        species = True
-    return species
 
 
 # find image id
@@ -39,16 +23,12 @@ def find_image_id(original_image):
     image_name = os.path.splitext(original_image)[0]
     return image_name
 
-# function to create information for label file
-# from dataframe by raw_image_file_name
-def prepare_image_class_coded(original_image):
-    image_data =  results_ma_df.loc[results_ma_df['fName'] == original_image]
-    expert_class = image_data['target'].values[0]
-    coded_expert_class = class_labels[expert_class]
-    return coded_expert_class
-
-
-
+# function to get assigned class name
+# to the image
+def get_image_class(original_image):
+    image_data =  results_ma_df.loc[results_ma_df['img_fName'] == original_image]
+    expert_class = image_data['class_label'].values[0]
+    return expert_class
 
 
 class_labels = {
@@ -80,10 +60,38 @@ if results_ma_csv_file.is_file():
    print(results_ma_df.head())
    df_rows, df_columns = results_ma_df.shape
 
-# create albopictus folder inside root folder
-albopictus_images = os.path.join(root_dataset, "albopictus")
-if not os.path.exists(albopictus_images):
-    os.makedirs(albopictus_images)
+# create folder for each class inside root folder
+# folder created for japonicus/koreicus is japonicus_koreicus
+for key in class_labels:
+
+    # Replace forward slash with underscore in folder name
+    # japonicus/koreicus 
+    folder_name = key.replace("/", "_") 
+    
+    folder_path = os.path.join(root_dataset, folder_name)
+    if not os.path.exists(folder_path):
+        os.makedirs(folder_path)
+    else:
+        print(f"Folder '{folder_path}' already exists.")
+
+    # path to csv file with list of all desired images
+    csv_file_name = folder_name + "_labels.csv"
+
+    # checking if the file exists
+    labels_file_path = os.path.join(folder_path, csv_file_name)
+    if not os.path.exists(labels_file_path):
+        
+        # creates empty text file for each corresponding image
+        with open(labels_file_path, 'w', newline = '') as csvfile:
+            
+            # Writing an empty row to create an empty CSV file
+            csv.writer(csvfile).writerow([])
+
+    else:
+        print(f"Csv file '{labels_file_path}' already exists.")
+
+
+   
 
 all_images = os.listdir(root_images)
 print(f"Total images: {len(all_images)}")
@@ -101,6 +109,15 @@ labels_counter = 0
 
 notFound = []
 
+# Create appropriate counters for each class
+photo_counts = {}
+for key in class_labels:
+    if key == "japonicus/koreicus":
+        key = key.replace("/", "_") 
+    counter_name = key + "_counter"
+    photo_counts[counter_name] = 0
+
+
 # iterate over files in
 # that directory
 for original_image in all_images:
@@ -109,24 +126,14 @@ for original_image in all_images:
         # checking if it is a file
         if os.path.isfile(original_image_file):
             # find images belonging only to albopictus class
-            image_class_coded = prepare_image_class_coded(original_image)
-            image_class_name = get_key_by_value_dict(image_class_coded)
+            image_class_name = get_image_class(original_image)
             if image_class_name:
                 labels_counter += 1
             else:
                 print(f"Label for file {original_image} not found!!!")
                 notFound.append(original_image)
-            print(image_class_name)
 
-            if_image_species = is_image_species_of_interest(image_class_coded)
-            if if_image_species:
-                found_species_counter += 1
-                print(f"Class of image {original_image} is: {image_class_name}")
-                print(f"image {original_image} is going to be selected") 
-                copy_image(original_image_file)
-                selected_images_counter += 1 
-            else:
-                print(f'Image does not belong to interesting class {original_image}')
+            copy_image(original_image_file, image_class_name)
 
     except Exception as e:
         print(f'Unable to process file: {original_image}!')
@@ -138,94 +145,3 @@ which gives us {selected_images_counter} images with class from "albopictus"')
     # if mosquito_class_coded in class_array:
     #     species = True
     # return species
-
-
-# find image id
-def find_image_id(original_image):
-    image_name = os.path.splitext(original_image)[0]
-    return image_name
-
-# function to create information for label file
-# from dataframe by raw_image_file_name
-def prepare_image_class_coded(original_image):
-    image_data =  results_ma_df.loc[results_ma_df['fName'] == original_image]
-    expert_class = image_data['target'].values[0]
-    coded_expert_class = class_labels[expert_class]
-    return coded_expert_class
-
-
-
-
-# checking if the file exists
-results_ma_csv_file = Path(results_ma_file_path)
-if results_ma_csv_file.is_file():
-   results_ma_df = pd.read_csv(results_ma_file_path)
-   print(results_ma_df.head())
-   df_rows, df_columns = results_ma_df.shape
-
-# create albopictus folder inside root folder
-albopictus_images = os.path.join(root_dataset, "albopictus")
-if not os.path.exists(albopictus_images):
-    os.makedirs(albopictus_images)
-
-all_images = os.listdir(root_images)
-print(f"Total images: {len(all_images)}")
-
-
-
-all_annotations = df_rows
-print(f"Total annotations : {all_annotations}")
-
-# counter for correctly recognized images
-selected_images_counter = 0
-found_species_counter = 0
-counter = 0
-labels_counter = 0
-
-notFound = []
-
-
-class_labels = {
-    "aegypti":      0,
-    "albopictus":   1,
-    "anopheles":    2,
-    "culex":        3,
-    "culiseta":     4,
-    "japonicus/koreicus": 5
-}
-
-
-
-# iterate over files in
-# that directory
-for original_image in all_images:
-    try:
-        original_image_file = os.path.join(root_images, original_image)
-        # checking if it is a file
-        if os.path.isfile(original_image_file):
-            # find images belonging only to albopictus class
-            image_class_coded = prepare_image_class_coded(original_image)
-            image_class_name = get_key_by_value_dict(image_class_coded)
-            if image_class_name:
-                labels_counter += 1
-            else:
-                print(f"Label for file {original_image} not found!!!")
-                notFound.append(original_image)
-            print(image_class_name)
-
-            if_image_species = is_image_species_of_interest(image_class_coded)
-            if if_image_species:
-                found_species_counter += 1
-                print(f"Class of image {original_image} is: {image_class_name}")
-                print(f"image {original_image} is going to be selected") 
-                copy_image(original_image_file)
-                selected_images_counter += 1 
-            else:
-                print(f'Image does not belong to interesting class {original_image}')
-
-    except Exception as e:
-        print(f'Unable to process file: {original_image}!')
-        print(f'Exception: {e}!')
-
-print(f'Found species: {found_species_counter} from {len(all_images)} images and from {all_annotations} labels, \
-that are copied into {albopictus_images} directory.')
