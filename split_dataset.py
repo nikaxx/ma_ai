@@ -17,6 +17,27 @@ def copy_image(original_image_file, image_class_name):
     images_destination_folder = os.path.join(root_dataset, image_class_name)
     shutil.copy(original_image_file, images_destination_folder)
 
+# copy image data into appriopriate csv in the designated folder
+def copy_image_information(original_image_file, image_class_name):
+    image_data =  results_ma_df.loc[results_ma_df['img_fName'] == original_image]
+    if image_class_name == "japonicus/koreicus":
+        image_class_name = image_class_name.replace("/", "_") 
+    images_destination_folder = os.path.join(root_dataset, image_class_name)
+
+    # path to csv file with list of all desired images
+    csv_file_name = image_class_name + "_labels.csv"
+
+    # checking if the file exists
+    labels_file_path = os.path.join(images_destination_folder, csv_file_name)
+    if os.path.exists(labels_file_path):
+        
+        # creates new text file for each corresponding image
+        with open(labels_file_path, 'a', newline = '') as csvfile:
+            
+            # Writing an empty row to create an empty CSV file
+            # TODO check why is ply adding header
+            csv.writer(csvfile).writerow(image_data)
+
 
 # find image id
 def find_image_id(original_image):
@@ -85,6 +106,7 @@ for key in class_labels:
         with open(labels_file_path, 'w', newline = '') as csvfile:
             
             # Writing an empty row to create an empty CSV file
+            # TODO add header 
             csv.writer(csvfile).writerow([])
 
     else:
@@ -134,6 +156,7 @@ for original_image in all_images:
                 notFound.append(original_image)
 
             copy_image(original_image_file, image_class_name)
+            copy_image_information(original_image_file, image_class_name)
 
     except Exception as e:
         print(f'Unable to process file: {original_image}!')
