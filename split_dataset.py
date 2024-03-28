@@ -15,11 +15,11 @@ def copy_image(original_image_file, image_class_name):
     if image_class_name == "japonicus/koreicus":
         image_class_name = image_class_name.replace("/", "_") 
     images_destination_folder = os.path.join(root_dataset, image_class_name)
-    shutil.copy(original_image_file, images_destination_folder)
+    #shutil.copy(original_image_file, images_destination_folder)
 
 # copy image data into appriopriate csv in the designated folder
 def copy_image_information(original_image_file, image_class_name):
-    image_data =  results_ma_df.loc[results_ma_df['img_fName'] == original_image]
+    image_data =  labels_df.loc[labels_df['img_fName'] == original_image]
     if image_class_name == "japonicus/koreicus":
         image_class_name = image_class_name.replace("/", "_") 
     images_destination_folder = os.path.join(root_dataset, image_class_name)
@@ -47,7 +47,7 @@ def find_image_id(original_image):
 # function to get assigned class name
 # to the image
 def get_image_class(original_image):
-    image_data =  results_ma_df.loc[results_ma_df['img_fName'] == original_image]
+    image_data =  labels_df.loc[labels_df['img_fName'] == original_image]
     expert_class = image_data['class_label'].values[0]
     return expert_class
 
@@ -72,14 +72,14 @@ root_images = root_dataset + "final/"
 labels_file = "/home/monika/datasets_not_sync/datasets_for_manipulations/downloaded_fromAICrowd/phase2_train_v0.csv"
 
 # loading labels.csv to dataframe
-results_ma_file_path = os.path.join(root_dataset, labels_file)
+labels_file_path = os.path.join(root_dataset, labels_file)
 
 # checking if the file exists
-results_ma_csv_file = Path(results_ma_file_path)
-if results_ma_csv_file.is_file():
-   results_ma_df = pd.read_csv(results_ma_file_path)
-   print(results_ma_df.head())
-   df_rows, df_columns = results_ma_df.shape
+labels_file_csv_file = Path(labels_file_path)
+if labels_file_csv_file.is_file():
+   labels_df = pd.read_csv(labels_file_path)
+   print(labels_df.head())
+   df_rows, df_columns = labels_df.shape
 
 # create folder for each class inside root folder
 # folder created for japonicus/koreicus is japonicus_koreicus
@@ -102,12 +102,19 @@ for key in class_labels:
     labels_file_path = os.path.join(folder_path, csv_file_name)
     if not os.path.exists(labels_file_path):
         
-        # creates empty text file for each corresponding image
-        with open(labels_file_path, 'w', newline = '') as csvfile:
+        # openieng existing csv file with labels
+        with open(labels_file_csv_file, 'r', newline='') as labels_all_csv: 
             
-            # Writing an empty row to create an empty CSV file
-            # TODO add header 
-            csv.writer(csvfile).writerow([])
+            # creates empty text file for each corresponding image
+            with open(labels_file_path, 'w', newline = '') as new_csvfile:
+                
+                # reading header from csv file containing all annotations
+                reader = csv.reader(labels_all_csv)
+                header = next(reader)
+
+                # writing header into new csv file
+                writer = csv.writer(new_csvfile)
+                writer.writerow(header)
 
     else:
         print(f"Csv file '{labels_file_path}' already exists.")
