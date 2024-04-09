@@ -18,7 +18,7 @@ def copy_image(original_image_file, image_class_name):
     #shutil.copy(original_image_file, images_destination_folder)
 
 # copy image data into appriopriate csv in the designated folder
-def copy_image_information(original_image_file, image_class_name):
+def copy_image_information(original_image, image_class_name):
     image_data =  labels_df.loc[labels_df['img_fName'] == original_image]
     if image_class_name == "japonicus/koreicus":
         image_class_name = image_class_name.replace("/", "_") 
@@ -27,6 +27,7 @@ def copy_image_information(original_image_file, image_class_name):
     # path to csv file with list of all desired images
     csv_file_name = image_class_name + "_labels.csv"
 
+    row = image_data.values[0]
     # checking if the file exists
     labels_file_path = os.path.join(images_destination_folder, csv_file_name)
     if os.path.exists(labels_file_path):
@@ -34,9 +35,8 @@ def copy_image_information(original_image_file, image_class_name):
         # creates new text file for each corresponding image
         with open(labels_file_path, 'a', newline = '') as csvfile:
             
-            # Writing an empty row to create an empty CSV file
-            # TODO check why is ply adding header
-            csv.writer(csvfile).writerow(image_data)
+            # Writing an data from csv row to create a row in new css file
+            csv.writer(csvfile).writerow(row)
 
 
 # find image id
@@ -112,7 +112,7 @@ for key in class_labels:
                 reader = csv.reader(labels_all_csv)
                 header = next(reader)
 
-                # writing header into new csv file
+                #writing header into new csv file
                 writer = csv.writer(new_csvfile)
                 writer.writerow(header)
 
@@ -163,7 +163,7 @@ for original_image in all_images:
                 notFound.append(original_image)
 
             copy_image(original_image_file, image_class_name)
-            copy_image_information(original_image_file, image_class_name)
+            copy_image_information(original_image, image_class_name)
 
     except Exception as e:
         print(f'Unable to process file: {original_image}!')
