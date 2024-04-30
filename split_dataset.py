@@ -28,6 +28,9 @@ def copy_image_information(original_image, image_class_name):
     csv_file_name = image_class_name + "_labels.csv"
 
     row = image_data.values[0]
+
+    #TODO 
+    # change japonicus/koreicus to japonicus-koreicus
     # checking if the file exists
     labels_file_path = os.path.join(images_destination_folder, csv_file_name)
     if os.path.exists(labels_file_path):
@@ -102,7 +105,7 @@ for key in class_labels:
     labels_file_path = os.path.join(folder_path, csv_file_name)
     if not os.path.exists(labels_file_path):
         
-        # openieng existing csv file with labels
+        # opening existing csv file with labels
         with open(labels_file_csv_file, 'r', newline='') as labels_all_csv: 
             
             # creates empty text file for each corresponding image
@@ -154,14 +157,17 @@ for original_image in all_images:
         original_image_file = os.path.join(root_images, original_image)
         # checking if it is a file
         if os.path.isfile(original_image_file):
-            # find images belonging only to albopictus class
+            # find images belonging each of the six classes
             image_class_name = get_image_class(original_image)
+            # todo fix labels counters to count labels
             if image_class_name:
                 labels_counter += 1
             else:
                 print(f"Label for file {original_image} not found!!!")
                 notFound.append(original_image)
-
+            # todo fix images counters 
+            # photo_counts[counter_name] = 0
+            # to could images
             copy_image(original_image_file, image_class_name)
             copy_image_information(original_image, image_class_name)
 
@@ -169,9 +175,15 @@ for original_image in all_images:
         print(f'Unable to process file: {original_image}!')
         print(f'Exception: {e}!')
 
+# Todo fix final message to display labels counters and photos counters
 print(f'Found species: {found_species_counter} from {len(all_images)} images and from {all_annotations} labels, \
 which gives us {selected_images_counter} images with class from "albopictus"')
-    # class_array = [1]
-    # if mosquito_class_coded in class_array:
-    #     species = True
-    # return species
+
+# class_label
+# aegypti                 47
+# albopictus            4612
+# anopheles               84
+# culex                 4563
+# culiseta               622
+# japonicus/koreicus     429
+# the number of created files and annotations are correct. Need olny to crorrect display message
