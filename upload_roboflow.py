@@ -44,8 +44,8 @@ def upload_to_roboflow(images_folder, labels_folder):
         if (os.path.exists(label_path)):
 
             # Upload the image and label to Roboflow
-            response = project.updload(image_path, label_path)
-
+            response = project.upload(image_path, label_path)
+        
             if response.status_code == 200:
                 images_uploaded_counter += 1
                 labels_uploaded_counter += 1
@@ -57,7 +57,7 @@ def upload_to_roboflow(images_folder, labels_folder):
         else:
             # upload background images that has no labels associated
             response = project.upload(image_path)
-
+         
             if response.status_code == 200:
                 images_uploaded_counter += 1
                 print(f"Uploaded: {image_name} as background image, status: {response.status_code}")
