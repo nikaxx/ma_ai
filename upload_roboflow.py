@@ -25,9 +25,9 @@ def upload_to_roboflow(images_folder, labels_folder):
     images_uploaded_counter = 0
     labels_uploaded_counter = 0
 
-    # Counters for total amount of images and labels in the folders
-    total_images_counter = os.listdir(images_folder)
-    total_labels_counter = os.listdir(labels_folder)
+    # Number of total amount of images and labels in the folders
+    total_images = os.listdir(images_folder)
+    total_labels = os.listdir(labels_folder)
 
     # Loop through images_folder
     for image_name in os.listdir(images_folder):
@@ -64,6 +64,10 @@ def upload_to_roboflow(images_folder, labels_folder):
             else:
                 print(f"Failed to upload {image_name} as background image, status: {response.status_code}")
 
+    # Print summary of uploads
+    print(f"Total images: {total_images}, total images uploaded: {images_uploaded_counter}")
+    print(f"Total labels: {total_labels}, total labels uploaded: {labels_uploaded_counter}")
+    
 # Initialization of Roboflow with APi key
 rf = Roboflow(api_key="wgSm3aJ793ar7xHiB9EH")
 
