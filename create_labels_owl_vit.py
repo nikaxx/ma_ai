@@ -1,6 +1,6 @@
 # Script for creating labels
 # according to top, left, bottom, right notation
-# Using pre trained neural etwork model
+# Using pre trained neural network model
 # OWL-ViT
 
 # Set-up environment and imports
