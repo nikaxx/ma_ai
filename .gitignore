@@ -177,3 +177,5 @@ cython_debug/
 
 # yolov5 runs folder
 runs
+roboflow_upload.py
+roboflow_upload_api.py
