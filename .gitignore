@@ -179,3 +179,5 @@ cython_debug/
 runs
 roboflow_upload.py
 roboflow_upload_api.py
+culex
+albopictus
