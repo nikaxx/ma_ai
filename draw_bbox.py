@@ -8,13 +8,11 @@
 import os
 import cv2
 import pandas as pd
+import matplotlib.pyplot as plt
+from PIL import Image, ImageDraw
+from pathlib import Path
 
 # pip install opencv-python-headless pandas
-
-# Make sure to replace "input_image.jpg", "bounding_boxes.csv", 
-# and "output_image.jpg" with the actual paths and filenames you want to use.
-
-
 
 # Function to draw bounding boxes on the image
 def draw_bounding_boxes(image, coordinates):
@@ -28,8 +26,8 @@ def load_csv(csv_file):
     df = pd.read_csv(csv_file)
     return df
 
-# Main function
-def main(image_path, csv_file, output_image_path):
+# draw images function
+def visualize_bounding_box(image_path, csv_file, output_image_path):
     # Load the image
     image = cv2.imread(image_path)
 
@@ -83,18 +81,34 @@ def main(image_path, csv_file, output_image_path):
 if __name__ == "__main__":
 
     # path to dataset
-    root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/challenge_phase1_owl_vit_testing/public_train/"
+    root_dataset = "/home/monika/datasets_not_sync/datasets_originalv2/dataset_for_David/images_folder/images_koreicus/"
 
     #path to images
-    root_images = root_dataset + "images/"
-    original_image_name = "04a95170-0348-43e1-a722-e178370e6812.jpeg"
-    image_path = os.path.join(root_images, original_image_name)
-    # image_path = "input_image.jpg"  
+    #root_images = root_dataset + "images/"
+    root_images = root_dataset + "/"
+    #original_image_name = "00c62160-0d12-40e5-a27e-a70e8a4f919d.jpg"
+    # image_path = os.path.join(root_images, original_image_name)
 
+    all_images = os.listdir(root_images)
+    print(f"Total images: {len(all_images)}")
 
-    csv_file = "public_train.csv"  # Replace with the path to your CSV file
-    csv_file_path = os.path.join(root_dataset, csv_file)
+    
+
+    csv_file_path = "/home/monika/datasets_not_sync/datasets_originalv2/dataset_for_David/csvs/"
+    csv_file = "koreicus.csv"  # Replace with the path to your CSV file
+    csv_file_path = os.path.join(csv_file_path, csv_file)
+
+    # loading the CSV with annotations to dataframe
+    results_csv_file = Path(csv_file_path)
+    if results_csv_file.is_file():
+        labels_df = pd.read_csv(csv_file_path)
+        print(labels_df.head())
+        
+        columns = labels_df.columns.tolist()
+        #print the head of the csv file with labels
+        print(f"Coulmns in the CSV file: {columns}")
+    
 
     output_image_name = "output_image.jpg"  # Replace with the desired output image path
     output_image_path = os.path.join(root_dataset, output_image_name)
-    main(image_path, csv_file_path, output_image_path)
+    #visualize_bounding_box(image_path, csv_file_path, output_image_path)
