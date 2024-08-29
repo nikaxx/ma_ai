@@ -9,6 +9,7 @@ import os
 import cv2
 import pandas as pd
 import matplotlib.pyplot as plt
+import matplotlib.patches as patches
 from PIL import Image, ImageDraw
 from pathlib import Path
 
@@ -111,4 +112,7 @@ if __name__ == "__main__":
 
     output_image_name = "output_image.jpg"  # Replace with the desired output image path
     output_image_path = os.path.join(root_dataset, output_image_name)
+
+
+
     #visualize_bounding_box(image_path, csv_file_path, output_image_path)
