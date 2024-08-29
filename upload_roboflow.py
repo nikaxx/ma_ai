@@ -55,14 +55,14 @@ def upload_to_roboflow(images_folder, labels_folder):
                 print(f"Failed to upload {image_name} with label {label_name}, status: {response.status_code}")
 
         else:
-            # upload background images that has no labels associated
+            # upload images that has no labels associated
             response = project.upload(image_path)
          
             if response.status_code == 200:
                 images_uploaded_counter += 1
-                print(f"Uploaded: {image_name} as background image, status: {response.status_code}")
+                print(f"Uploaded: {image_name} as image wiithout label, status: {response.status_code}")
             else:
-                print(f"Failed to upload {image_name} as background image, status: {response.status_code}")
+                print(f"Failed to upload {image_name} as image without label, status: {response.status_code}")
 
     # Print summary of uploads
     print(f"Total images: {total_images}, total images uploaded: {images_uploaded_counter}")
