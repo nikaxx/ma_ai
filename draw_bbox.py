@@ -80,7 +80,7 @@ def load_bounding_boxes(label_dataframe):
 if __name__ == "__main__":
 
     # Path to dataset
-    root_dataset = "/home/monika/datasets_not_sync/datasets_originalv2/dataset_for_David/images_folder/images_koreicus/"
+    root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/dataset_for_David/images_folder/images_koreicus/"
 
     # Path to images
     #root_images = root_dataset + "images/"
@@ -91,7 +91,7 @@ if __name__ == "__main__":
     all_images = os.listdir(root_images)
     print(f"Total images: {len(all_images)}")
 
-    csv_file_path = "/home/monika/datasets_not_sync/datasets_originalv2/dataset_for_David/csvs/"
+    csv_file_path = "/home/monika/datasets_not_sync/datasets_for_manipulations/dataset_for_David/csvs/"
     csv_file = "koreicus.csv"  
     csv_file_path = os.path.join(csv_file_path, csv_file)
 

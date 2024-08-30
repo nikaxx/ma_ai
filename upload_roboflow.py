@@ -84,7 +84,7 @@ if __name__ == "__main__":
 
     # starts with koreicus 197 images
 
-    images_folder = "/home/monika/datasets_not_sync/datasets_originalv2/dataset_for_David/images_folder/images_koreicus/"
-    labels_folder = "/home/monika/datasets_not_sync/datasets_originalv2/dataset_for_David/labels_folder/labels_koreicus/"
+    images_folder = "/home/monika/datasets_not_sync/datasets_for_manipulations/dataset_for_David/images_folder/images_koreicus/"
+    labels_folder = "/home/monika/datasets_not_sync/datasets_for_manipulations/dataset_for_David/labels_folder/labels_koreicus/"
 
     upload_to_roboflow(images_folder, labels_folder)
