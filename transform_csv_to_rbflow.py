@@ -21,12 +21,12 @@ if __name__ == "__main__":
     # loading the CSV with annotations to dataframe
     input_csv_file = Path(input_csv_file_path)
     if input_csv_file.is_file():
-        labels_df = pd.read_csv(input_csv_file)
-        print(labels_df.head())
+        labels_df = pd.read_csv(input_csv_file_path)
+        #print(labels_df.head())
 
         columns = labels_df.columns.tolist()
         #print the head of the csv file with labels
-        print(f"Columns in the input CSV file: {columns}")
+        #print(f"Columns in the input CSV file: {columns}")
 
 # Columns in the CSV file: ['fName', 'width', 'height', 'x_tl', 'y_tl', 'x_br', 'y_br', 'xc', 'yc', 'bbox_w', 'bbox_h', 'target', 'gender']
 
@@ -52,39 +52,22 @@ if __name__ == "__main__":
     output_df["ymax"] = labels_df["y_br"]
 
     # Check created dataframe 
+    print(f"Data in created dataframe: ")
     print(output_df.head())
 
     columns = output_df.columns.tolist()
     #print the head of the csv file with labels
-    print(f"Columns in the output CSV file: {columns}")
+    print(f"Columns in the output dataframe : {columns}")
+   
 
+    # Save the transformed DataFrame to a new CSV file, including the header
+    output_csv_file_name = "koreicus_tensorflow_notation.csv" 
+    output_csv_file_path = os.path.join(root_csv_file_path, output_csv_file_name)
+    output_df.to_csv(output_csv_file_path, index = False) 
 
+    print (f"Transformed csv file save to {output_csv_file_path}")
 
-    # Define an output header
-    output_header = ["filename", "width", "height", "class", "xmin", "ymin", "xmax", "ymax"]
-
-    # # creates empty csv file for created dataframe
-    # # then write all the desired information into it
-    # output_csv_file_name = "koreicus.csv" 
-    # destinationPath = os.path.join(root_csv_file_path, output_csv_file_name)
-    # with open(destinationPath, 'w') as f:
-    #     f.write(output_header)
-    #     f.close()
-
-    # # loading the created CSV with annotations to dataframe
-    # input_csv_file = Path(input_csv_file_path)
-    # if input_csv_file.is_file():
-    #     labels_df = pd.read_csv(input_csv_file_path)
-    #     #print(labels_df.head())
-
-    #     columns = labels_df.columns.tolist()
-    #     #print the head of the csv file with labels
-    #     #print(f"Columns in the CSV file: {columns}")
-
-    # # Save the transformed DataFrame to a new CSV file, including the header
-    # output_df.to_csv(koreicus_rbf.csv, index = False) 
-
-    # print (f"Transformed csv file save to {koreicus_rbf.csv}")
+    
    
 # filename	        width	height	class	    xmin	ymin	xmax	ymax
 # train_00358.jpeg	768	    1024	culex	    234	    246	    589	    573
