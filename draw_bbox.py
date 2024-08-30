@@ -1,7 +1,6 @@
 # This script loads the image, reads the CSV file to find the row with 
 # the matching image name, 
-# extracts bounding box coordinates, draws bounding boxes on the image, 
-# and saves the result as a new image with the bounding boxes.
+# extracts bounding box coordinates, draws bounding boxes on the image.
 
 
 # Imports
