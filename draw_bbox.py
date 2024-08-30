@@ -96,7 +96,7 @@ if __name__ == "__main__":
     csv_file_path = os.path.join(csv_file_path, csv_file)
 
     # Setting a limit for the number of images to display
-    max_images_to_display = 10
+    max_images_to_display = 5
     displayed_images = 0
 
     # Change the limit to None if all the images have to be displayed 
@@ -153,7 +153,7 @@ if __name__ == "__main__":
             print(f'Unable to visualise image: {image_filename}!')
             print(f'Exception: {e}!')
 
-    print(f'Correctly visualised images and labels: {displayed_images} from {len(all_images)} images')
+    print(f'Correctly visualised: {displayed_images} images and labels from {len(all_images)} images')
 
 
 
