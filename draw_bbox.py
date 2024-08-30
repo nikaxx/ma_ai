@@ -9,22 +9,9 @@ import cv2
 import pandas as pd
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
-from PIL import Image, ImageDraw
 from pathlib import Path
 
 # pip install opencv-python-headless pandas
-
-# # Function to draw bounding boxes on the image
-# def draw_bounding_boxes(image, coordinates):
-#     top, left, bottom, right = coordinates
-#     # cv2.rectangle(image, (left, top), (right, bottom), (0, 255, 0), 2)  # Green bounding boxes
-#     cv2.rectangle(image, (left, top), (right, bottom), (255, 0, 0), 2)  # Blue bounding boxes
-
-
-# # Load the CSV file
-# def load_csv(csv_file):
-#     df = pd.read_csv(csv_file)
-#     return df
 
 # Draw bounding boxes function
 """
@@ -66,7 +53,7 @@ Loads bounding boxes from a CSV file.
 One image can have multiple bounding boxes
 
 Args:
-- datafreame (): Path to the CSV file. TODO correct description
+- datafreame (): dataframe created from csv file
 
 Returns:
 - dict: dictionary mapping image filenames to a list of bounding boxes.
