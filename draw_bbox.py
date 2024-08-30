@@ -92,7 +92,7 @@ if __name__ == "__main__":
     print(f"Total images: {len(all_images)}")
 
     csv_file_path = "/home/monika/datasets_not_sync/datasets_originalv2/dataset_for_David/csvs/"
-    csv_file = "koreicus.csv"  # Replace with the path to your CSV file
+    csv_file = "koreicus.csv"  
     csv_file_path = os.path.join(csv_file_path, csv_file)
 
     # Setting a limit for the number of images to display
@@ -124,7 +124,7 @@ if __name__ == "__main__":
 # Columns in the CSV file: ['fName', 'width', 'height', 'x_tl', 'y_tl', 'x_br', 'y_br', 'xc', 'yc', 'bbox_w', 'bbox_h', 'target', 'gender']
         
     
-    output_image_name = "output_image.jpg"  # Replace with the desired output image path
+    output_image_name = "output_image.jpg"  
     output_image_path = os.path.join(root_dataset, output_image_name)
 
     # Load bounding boxes from the csv file
