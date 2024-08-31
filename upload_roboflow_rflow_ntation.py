@@ -7,7 +7,9 @@
 
 # Imports
 import os
+from pathlib import Path
 import requests
+import pandas as pd
 from roboflow import Roboflow
 
 """
@@ -15,11 +17,12 @@ Function for upladong images and annotations into Roboflow account
 
 Parameters:
 - images_folder (str): path to the folder containing images
-- labels_folder (str): path to the folder containing labels in YOLOv8 notation
+- labels_df (dataframe): labels_df containing labels
+ in Tensorflow Object Detection notation
 
 """ 
 
-def upload_to_roboflow(images_folder, labels_folder):
+def upload_to_roboflow(images_folder, labels_df):
 
     # Counters for successfully uploaded images and labes
     images_uploaded_counter = 0
@@ -27,45 +30,90 @@ def upload_to_roboflow(images_folder, labels_folder):
 
     # Number of total amount of images and labels in the folders
     total_images = os.listdir(images_folder)
-    total_labels = os.listdir(labels_folder)
+    total_images_number = len(total_images)
+    total_labels = len(labels_df)
 
     # Loop through images_folder
-    for image_name in os.listdir(images_folder):
+    for image_name in total_images:
 
-        #if image_name.endswith(".jpg") or image_name.endswith(".png"):
-        
         image_id = os.path.splitext(image_name)[0]
-        label_name = image_id + ".txt"
+        # label_name = image_id + ".txt"
         
-        image_path = os.path.join(images_folder, image_name)
-        label_path = os.path.join(labels_folder, label_name)
+        img_path = os.path.join(images_folder, image_name)
+     
+
+        image_annotations = labels_df[labels_df['filename'] == image_name]
 
         # Check if label filse exists
-        if (os.path.exists(label_path)):
+        if not image_annotations.empty:
 
-            # Upload the image and label to Roboflow
-            response = project.upload(image_path, label_path)
-        
-            if response.status_code == 200:
-                images_uploaded_counter += 1
-                labels_uploaded_counter += 1
+            # Create a temporary CSV file for this image annotations
 
-                print(f"Uploaded: {image_name} with label {label_name}, status: {response.status_code}")
-            else:
-                print(f"Failed to upload {image_name} with label {label_name}, status: {response.status_code}")
+            temp_csv_file = f"{image_id}.csv"
+            temp_csv_file_path = os.path.join(temp_folder, temp_csv_file)
+            image_annotations.to_csv(temp_csv_file_path, index = False)
+            print(image_annotations.head())
+
+            try:
+
+                # Upload the image and label to Roboflow
+                response = project.single_upload(image_path = img_path, 
+                                                    annotation_path = temp_csv_file_path,
+                                                    num_retry_uploads = 3
+                                                    )
+            
+                # upload_ret = project.single_upload(
+                #         image_path = '%s/%s' %(_mediaRoot, filename),
+                #         annotation_path = './tmpFile.csv',
+                #         num_retry_uploads = 3
+                #     )
+                #     if 'success' not in upload_ret['image'] or 'success' not in upload_ret['annotation']:
+                #         print('+++ Error %d %s' %(i, upload_ret))
+                #     time.sleep(0.01)
+
+
+                if response.status_code == 200:
+                    images_uploaded_counter += 1
+                    labels_uploaded_counter += 1
+
+                    print(f"Uploaded: {image_name} with label {temp_csv_file}, status: {response.status_code}")
+                else:
+                    print(f"Failed to upload {image_name} with label {temp_csv_file}, status: {response.status_code}")
+
+
+            except Exception as e:
+                print(f'Unable to process file: {image_name}!')
+                print(f'Exception: {e}!')
+
+
+
+            
+            # Remove the temporary csv file
+            os.remove(temp_csv_file_path)
 
         else:
-            # upload images that has no labels associated
-            response = project.upload(image_path)
-         
-            if response.status_code == 200:
-                images_uploaded_counter += 1
-                print(f"Uploaded: {image_name} as image wiithout label, status: {response.status_code}")
-            else:
-                print(f"Failed to upload {image_name} as image without label, status: {response.status_code}")
+
+            try:
+                # upload image without annotations
+                #response = project.upload(img_path)
+                response = project.single_upload(image_path = img_path,
+                                                    num_retry_uploads = 3
+                                                    )
+
+
+                if response.status_code == 200:
+                    images_uploaded_counter += 1
+                    print(f"Uploaded: {image_name} as image wiithout label, status: {response.status_code}")
+                else:
+                    print(f"Failed to upload {image_name} as image without label, status: {response.status_code}")
+            
+            except Exception as e:
+                print(f'Unable to process file: {image_name}!')
+                print(f'Exception: {e}!')
+
 
     # Print summary of uploads
-    print(f"Total images: {total_images}, total images uploaded: {images_uploaded_counter}")
+    print(f"Total images: {total_images_number}, total images uploaded: {images_uploaded_counter}")
     print(f"Total labels: {total_labels}, total labels uploaded: {labels_uploaded_counter}")
     
 # Initialization of Roboflow with APi key
@@ -75,7 +123,7 @@ rf = Roboflow(api_key="wgSm3aJ793ar7xHiB9EH")
 workspace = rf.workspace("mosquitoalert")
 
 # Connection to Roboflow project
-project = workspace.project("mosquitoes_computer_vision")
+project = workspace.project("mosquitoes_comp_vision")
 
 
 if __name__ == "__main__":
@@ -85,6 +133,17 @@ if __name__ == "__main__":
     # starts with koreicus 197 images
 
     images_folder = "/home/monika/datasets_not_sync/datasets_for_manipulations/dataset_for_David/images_folder/images_koreicus/"
-    labels_folder = "/home/monika/datasets_not_sync/datasets_for_manipulations/dataset_for_David/labels_folder/labels_koreicus/"
+    
+    csv_file_folder = "/home/monika/datasets_not_sync/datasets_for_manipulations/dataset_for_David/csvs/"
+    csv_file = "koreicus_tensorflow_notation.csv"  
+    csv_file_path = os.path.join(csv_file_folder, csv_file)
 
-    upload_to_roboflow(images_folder, labels_folder)
+    temp_folder = "/home/monika/datasets_not_sync/datasets_for_manipulations/dataset_for_David/temp/"
+
+    # loading the CSV with annotations to dataframe
+    results_csv_file = Path(csv_file_path)
+    if results_csv_file.is_file():
+        labels_df = pd.read_csv(csv_file_path)
+        # print(labels_df.head())
+
+    upload_to_roboflow(images_folder, labels_df)
