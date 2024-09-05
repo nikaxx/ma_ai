@@ -59,13 +59,17 @@ def upload_to_roboflow(images_folder, labels_df):
             #print(image_annotations.head())
 
             try:
-                print(f"Image upload: {image_name}")
                 # Upload the image and label to Roboflow
+
+                print(f"Attempting to upload {image_name} with annotations...")
+
+                # Upload the image and label to Roboflow
+
                 response = project.single_upload(image_path = img_path, 
                                                     annotation_path = temp_csv_file_path,
                                                     num_retry_uploads = 3
                                                     )
-            
+                print(f"Response for {image_name}: {response}")
                 # upload_ret = project.single_upload(
                 #         image_path = '%s/%s' %(_mediaRoot, filename),
                 #         annotation_path = './tmpFile.csv',
@@ -127,7 +131,9 @@ rf = Roboflow(api_key="wgSm3aJ793ar7xHiB9EH")
 workspace = rf.workspace("mosquitoalert")
 
 # Connection to Roboflow project
-project = workspace.project("mosquitoes_comp_vision")
+#project = workspace.project("mosquitoes_comp_vision")
+project = workspace.project("classification_dataset-ottk5")
+
 
 
 if __name__ == "__main__":
@@ -136,10 +142,11 @@ if __name__ == "__main__":
 
     #  japonicus 528 images
 
-    images_folder = "/home/monika/datasets_not_sync/datasets_for_manipulations/dataset_for_David/images_folder/images_japonicus/"
+    #images_folder = "/home/monika/datasets_not_sync/datasets_for_manipulations/dataset_for_David/images_folder/images_japonicus/"
+    images_folder = "/home/monika/datasets_not_sync/datasets_for_manipulations/dataset_for_David/images_folder/images_gold_dataset2023_cropped_resized/"
     
     csv_file_folder = "/home/monika/datasets_not_sync/datasets_for_manipulations/dataset_for_David/csvs/"
-    csv_file = "japonicus_tensorflow_notation.csv"  
+    csv_file = "_2023_tensorflow_notation.csv"  
     csv_file_path = os.path.join(csv_file_folder, csv_file)
 
     temp_folder = "/home/monika/datasets_not_sync/datasets_for_manipulations/dataset_for_David/temp/"

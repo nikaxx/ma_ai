@@ -15,7 +15,7 @@ if __name__ == "__main__":
     # Path to csv file from Mosquito Alert
 
     root_csv_file_path = "/home/monika/datasets_not_sync/datasets_for_manipulations/dataset_for_David/csvs/"
-    input_csv_file_name = "japonicus.csv" 
+    input_csv_file_name = "_2023.csv" 
     input_csv_file_path = os.path.join(root_csv_file_path, input_csv_file_name)
     
     # loading the CSV with annotations to dataframe
@@ -61,7 +61,7 @@ if __name__ == "__main__":
    
 
     # Save the transformed DataFrame to a new CSV file, including the header
-    output_csv_file_name = "japonicus_tensorflow_notation.csv" 
+    output_csv_file_name = "_2023_tensorflow_notation.csv" 
     output_csv_file_path = os.path.join(root_csv_file_path, output_csv_file_name)
     output_df.to_csv(output_csv_file_path, index = False) 
 
