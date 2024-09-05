@@ -2,7 +2,11 @@
 # reads the CSV with the roboflow notation
 # Installation:
 # pip install roboflow
-
+# first prepare csv file in Tensorflow Object detection notation:
+# using script transform_csv_to_rbflow.py
+# check few bounding boxes
+# using script
+# draw_bbox_rbfl.py
 # mosquitoes_computer_vision
 
 # Imports
@@ -52,10 +56,10 @@ def upload_to_roboflow(images_folder, labels_df):
             temp_csv_file = f"{image_id}.csv"
             temp_csv_file_path = os.path.join(temp_folder, temp_csv_file)
             image_annotations.to_csv(temp_csv_file_path, index = False)
-            print(image_annotations.head())
+            #print(image_annotations.head())
 
             try:
-
+                print(f"Image upload: {image_name}")
                 # Upload the image and label to Roboflow
                 response = project.single_upload(image_path = img_path, 
                                                     annotation_path = temp_csv_file_path,
@@ -130,12 +134,12 @@ if __name__ == "__main__":
 
     # Images and labels folder paths:
 
-    # starts with koreicus 197 images
+    #  japonicus 528 images
 
-    images_folder = "/home/monika/datasets_not_sync/datasets_for_manipulations/dataset_for_David/images_folder/images_koreicus/"
+    images_folder = "/home/monika/datasets_not_sync/datasets_for_manipulations/dataset_for_David/images_folder/images_japonicus/"
     
     csv_file_folder = "/home/monika/datasets_not_sync/datasets_for_manipulations/dataset_for_David/csvs/"
-    csv_file = "koreicus_tensorflow_notation.csv"  
+    csv_file = "japonicus_tensorflow_notation.csv"  
     csv_file_path = os.path.join(csv_file_folder, csv_file)
 
     temp_folder = "/home/monika/datasets_not_sync/datasets_for_manipulations/dataset_for_David/temp/"

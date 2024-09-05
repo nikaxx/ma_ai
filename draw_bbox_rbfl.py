@@ -80,8 +80,8 @@ def load_bounding_boxes(label_dataframe):
 if __name__ == "__main__":
 
     # Path to dataset
-    #root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/dataset_for_David/images_folder/images_koreicus/"
-    root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/dataset_for_David/temp/"
+    root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/dataset_for_David/images_folder/images_japonicus/"
+    # root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/dataset_for_David/temp/"
     
 
     # Path to images
@@ -93,10 +93,10 @@ if __name__ == "__main__":
     all_images = os.listdir(root_images)
     print(f"Total images: {len(all_images)}")
 
-    #csv_file_path = "/home/monika/datasets_not_sync/datasets_for_manipulations/dataset_for_David/csvs/"
-    csv_file_path = "/home/monika/datasets_not_sync/datasets_for_manipulations/dataset_for_David/temp/"
-    #csv_file = "koreicus_tensorflow_notation.csv" 
-    csv_file = "e5d43874-dfdd-4ad3-b944-016e21ebc8c0.csv" 
+    csv_file_path = "/home/monika/datasets_not_sync/datasets_for_manipulations/dataset_for_David/csvs/"
+    #csv_file_path = "/home/monika/datasets_not_sync/datasets_for_manipulations/dataset_for_David/temp/"
+    csv_file = "japonicus_tensorflow_notation.csv" 
+    #csv_file = "e5d43874-dfdd-4ad3-b944-016e21ebc8c0.csv" 
     
     csv_file_path = os.path.join(csv_file_path, csv_file)
 
