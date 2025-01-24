@@ -45,7 +45,6 @@ def upload_to_roboflow(images_folder, labels_df):
         
         img_path = os.path.join(images_folder, image_name)
      
-
         image_annotations = labels_df[labels_df['filename'] == image_name]
 
         # Check if label filse exists
@@ -131,8 +130,8 @@ rf = Roboflow(api_key="wgSm3aJ793ar7xHiB9EH")
 workspace = rf.workspace("mosquitoalert")
 
 # Connection to Roboflow project
-#project = workspace.project("mosquitoes_comp_vision")
-project = workspace.project("classification_dataset-ottk5")
+project = workspace.project("mosquitoes_comp_vision")
+#project = workspace.project("classification_dataset-ottk5")
 
 
 
@@ -143,10 +142,12 @@ if __name__ == "__main__":
     #  japonicus 528 images
 
     #images_folder = "/home/monika/datasets_not_sync/datasets_for_manipulations/dataset_for_David/images_folder/images_japonicus/"
-    images_folder = "/home/monika/datasets_not_sync/datasets_for_manipulations/dataset_for_David/images_folder/images_gold_dataset2023_cropped_resized/"
+    #images_folder = "/home/monika/datasets_not_sync/datasets_for_manipulations/dataset_for_David/images_folder/images_gold_dataset2023_cropped_resized/"
+    images_folder = "/home/monika/datasets_not_sync/datasets_for_manipulations/dataset_for_David/images_folder/reritja/"
     
     csv_file_folder = "/home/monika/datasets_not_sync/datasets_for_manipulations/dataset_for_David/csvs/"
-    csv_file = "_2023_tensorflow_notation.csv"  
+    #csv_file = "_2023_tensorflow_notation.csv"  
+    csv_file = "reritja_tensorflow_notation.csv" 
     csv_file_path = os.path.join(csv_file_folder, csv_file)
 
     temp_folder = "/home/monika/datasets_not_sync/datasets_for_manipulations/dataset_for_David/temp/"

@@ -3,7 +3,8 @@
 # and to check metrics and create confusion matrics
 # Model trained for the AICrowd challenge
 # baseline yolov5
-
+# Install pip install scikit-learn
+# pip install seaborn
 # imports
 import csv
 import pandas as pd
