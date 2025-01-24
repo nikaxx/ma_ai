@@ -127,6 +127,7 @@ venv/
 ENV/
 env.bak/
 venv.bak/
+.computer_vicion_env/
 
 # Spyder project settings
 .spyderproject
