@@ -50,7 +50,7 @@ images_with_exif_counter = 0
 
 # Example usage
 #image_folder = "/home/monika/datasets_not_sync/datasets_for_manipulations/self_made_photos/Monika/"
-image_folder = "/home/monika/Documents/jae_beca/Conexion-BCB/datasets/mosquito_dataset_no_exif_long_names/images/"
+image_folder = "/home/monika/Documents/Zenodo/to send/mosquito_dataset_ai_v1/images/"
 #image_folder = "/home/monika/Documents/jae_beca/Conexion-BCB/temp/train/images/"
 images_with_exif_counter = check_exif_data(image_folder, images_with_exif_counter)
 print(f"Images with EXIF data: {images_with_exif_counter}")

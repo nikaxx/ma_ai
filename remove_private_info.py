@@ -17,13 +17,13 @@ import os
 from PIL import Image
 
 # Define directories
-image_directory = "/home/monika/Documents/jae_beca/Conexion-BCB/datasets/original_roboflow/images/"  # Replace with the folder containing images
-output_directory = "/home/monika/Documents/jae_beca/Conexion-BCB/datasets/mosquito_dataset_no_exif_long_names/images/"  # Replace with the folder to save cleaned images
+image_directory = "/home/monika/Documents/Zenodo/to send/mosquito_dataset_ai_v1/images/"  # Replace with the folder containing images
+output_directory = "/home/monika/Documents/Zenodo/temp/"  # Replace with the folder to save cleaned images
 
 # Ensure the output directory exists
 os.makedirs(output_directory, exist_ok=True)
 
-def remove_metadata(input_path, output_path):
+def remove_metadata(input_path, output_path, quality=95):
     try:
         # Open the image
         with Image.open(input_path) as img:
@@ -31,7 +31,7 @@ def remove_metadata(input_path, output_path):
             data = list(img.getdata())  # Extract image pixel data
             clean_image = Image.new(img.mode, img.size)  # Create a new image without metadata
             clean_image.putdata(data)  # Assign pixel data to the new image
-            clean_image.save(output_path, format=img.format)  # Save it
+            clean_image.save(output_path, format=img.format, quality=quality)  # Save it with specified quality
             print(f"Metadata removed: {output_path}")
     except Exception as e:
         print(f"Failed to process {input_path}: {e}")
@@ -42,5 +42,3 @@ for filename in os.listdir(image_directory):
         input_path = os.path.join(image_directory, filename)
         output_path = os.path.join(output_directory, filename)
         remove_metadata(input_path, output_path)
-
-print("All images have been processed. Metadata has been removed.")
