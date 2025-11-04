@@ -1,3 +1,4 @@
+# Simple connectivity check for the Mosquito Alert public API.
 import requests
 
 # Base URL for the API
@@ -13,9 +14,6 @@ def call_api():
             "limit": 5  # Adjust this parameter if your API uses a different name (e.g., 'page_size')
         }
 
-        # Optionally, if your endpoint requires authentication, add headers with your bearer token:
-        # headers = {"Authorization": "Bearer YOUR_TOKEN_HERE"}
-        # response = requests.get(url, params=params, headers=headers)
 
         # Make the GET request
         response = requests.get(BASE_URL, params=params)
