@@ -16,6 +16,7 @@ The script will:
 
 
 import os
+import argparse
 from PIL import Image, ExifTags
 
 
@@ -48,9 +49,11 @@ def check_exif_data(image_folder, images_with_exif_counter):
 
 images_with_exif_counter = 0
 
-# Example usage
-#image_folder = "/home/monika/datasets_not_sync/datasets_for_manipulations/self_made_photos/Monika/"
-image_folder = "/home/monika/Documents/Zenodo/to send/mosquito_dataset_ai_v1/images/"
-#image_folder = "/home/monika/Documents/jae_beca/Conexion-BCB/temp/train/images/"
+# parse folder from command line (defaults to current directory)
+parser = argparse.ArgumentParser(description="Check EXIF data presence in images.")
+parser.add_argument("image_folder", nargs="?", default=".", help="Path to images folder (default: current directory)")
+args = parser.parse_args()
+image_folder = args.image_folder
+
 images_with_exif_counter = check_exif_data(image_folder, images_with_exif_counter)
 print(f"Images with EXIF data: {images_with_exif_counter}")
