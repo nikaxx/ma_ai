@@ -22,7 +22,7 @@ from difflib import SequenceMatcher
 import glob
 from IPython.display import Image, display
 import pandas as pd
-
+import argparse
 try:
     from PIL import Image
 except ImportError:
@@ -142,8 +142,10 @@ print(f"device: {device}")
 
 
 # path to dataset
-#root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/challenge_phase1_owl_vit_testing/public_train10/"
-root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/challenge_phase1_owl_vit_testing/public_train/"
+parser = argparse.ArgumentParser()
+parser.add_argument("root_dataset", help="Path to dataset folder")
+args = parser.parse_args()
+root_dataset = args.root_dataset
 
 # path to images
 root_images = root_dataset + "images/"
