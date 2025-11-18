@@ -14,10 +14,13 @@ from sklearn.metrics import accuracy_score
 import matplotlib.pyplot as plt
 from sklearn.metrics import ConfusionMatrixDisplay
 import seaborn as sns
-
+import argparse
 
 # path to csv
-csv_root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/benchmarks/prodTest1/"
+parser = argparse.ArgumentParser()
+parser.add_argument("csv_root_dataset", help="Path to folder containing the results CSV")
+args = parser.parse_args()
+csv_root_dataset = args.csv_root_dataset
 
 # path to csv file with list of all desired images
 # checking if the file exists
