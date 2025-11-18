@@ -19,6 +19,7 @@ import pandas as pd
 import numpy as np
 import torchvision         
 from torch.utils.data import Dataset, DataLoader
+import argparse
 
 try:
     from PIL import Image, ExifTags, ImageOps
@@ -259,8 +260,28 @@ def write_row_to_csv(row):
         wr = csv.writer(f)
         wr.writerow(row)
 
+# paths and model files from command line
+parser = argparse.ArgumentParser()
+parser.add_argument(
+    "root_dataset",
+    help="Path to dataset folder (must contain 'images/' and 'labels/' subfolders)"
+)
+parser.add_argument(
+    "csv_root_dataset",
+    help="Path to folder containing the benchmark CSV file"
+)
+parser.add_argument(
+    "isInsect_model_path",
+    help="Path to isInsect model .pth file"
+)
+parser.add_argument(
+    "cropper_model_path",
+    help="Path to cropper model .pth file"
+)
+args = parser.parse_args()
+
 # path to dataset
-root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/benchmarks/prodTest1/"
+root_dataset = args.root_dataset.rstrip("/") + "/"
 
 # path to transformed images
 root_images = root_dataset + "images/"
@@ -269,7 +290,7 @@ root_images = root_dataset + "images/"
 species_labels = root_dataset + "labels/"
 
 # path to csv
-csv_root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/csv/benchmarks/"
+csv_root_dataset = args.csv_root_dataset.rstrip("/") + "/"
 
 # path to csv file with list of all desired images
 # checking if the file exists
@@ -312,13 +333,11 @@ rows = []
 
 
 
-# Trained recognition model path
-isInsect_model_path = "/home/monika/Documents/PythonProjects/yolov5/output/models/aima_nn/isInsect_20220303.pth"
-# isInsectModel
+# Trained recognition model paths (provided via arguments)
+isInsect_model_path = args.isInsect_model_path
 is_insectModel = isInsect()
 
-cropper_model_path = "/home/monika/Documents/PythonProjects/yolov5/output/models/aima_nn/cropper.pth"
-# cropper model
+cropper_model_path = args.cropper_model_path
 cropper_model = Cropper()
 
 start = timer()
