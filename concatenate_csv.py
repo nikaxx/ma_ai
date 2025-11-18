@@ -11,9 +11,14 @@ import os
 import csv
 from pathlib import Path
 import pandas as pd
+import argparse
 
 # path to dataset
-root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/goldQ_2022/images"
+parser = argparse.ArgumentParser()
+parser.add_argument("root_dataset", help="Path to dataset folder")
+args = parser.parse_args()
+root_dataset = args.root_dataset
+print(f'Root dataset path: {root_dataset}')
 
 # path to csv file with list of all desired images
 # checking if the file exists
