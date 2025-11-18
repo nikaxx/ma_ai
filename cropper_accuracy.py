@@ -15,6 +15,7 @@ from pathlib import Path
 import csv
 from timeit import default_timer as timer
 from torchvision import transforms
+import argparse
 
 try:
     from PIL import Image, ExifTags, ImageOps
@@ -170,8 +171,21 @@ def write_row_to_csv(row):
         wr = csv.writer(f)
         wr.writerow(row)
 
+# path to dataset and model from command line
+parser = argparse.ArgumentParser()
+parser.add_argument(
+    "root_dataset",
+    help="Path to dataset folder (must contain 'images/' and 'labels/' subfolders)",
+)
+parser.add_argument(
+    "isInsect_model_path",
+    help="Path to isInsect (cropper) model .pth file",
+)
+args = parser.parse_args()
+
 # path to dataset
-root_dataset = root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/goldQ_2023_v2/ma_and_internet_split/test/"
+root_dataset = args.root_dataset.rstrip("/") + "/"
+
 
 # path to transformed images
 root_images = root_dataset + "images/"
@@ -190,9 +204,8 @@ corr_percentage = 0
 rows = []
 
 
-# Trained recognition model path
-isInsect_model_path = "/home/monika/Documents/PythonProjects/yolov5/output/models/aima_nn/cropper.pth"
-# isInsectModel
+# Trained recognition model path (from arguments)
+isInsect_model_path = args.isInsect_model_path
 is_insectModel = isInsect()
 
 start = timer()
