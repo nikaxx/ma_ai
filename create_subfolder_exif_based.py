@@ -3,6 +3,7 @@ import os
 from PIL import Image, ExifTags, ImageOps
 import shutil
 from PIL.ExifTags import TAGS 
+import argparse
 
 def copy_image_and_label(original_image_file, image_label_file):
 
@@ -49,8 +50,10 @@ def find_image_label(image_id):
 
 
 # path to dataset
-#root_dataset = "/home/monika/Documents/datasets/datasets_for_manipulations/testingbb/"
-root_dataset = "/home/monika/Documents/datasets/datasets_for_manipulations/ma_images_v2/"
+parser = argparse.ArgumentParser()
+parser.add_argument("root_dataset", help="Path to dataset folder")
+args = parser.parse_args()
+root_dataset = args.root_dataset
 
 # path to images
 root_images = root_dataset + "images/"
