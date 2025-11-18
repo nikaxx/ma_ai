@@ -1,3 +1,21 @@
+"""
+This script loads classification results from a CSV file and generates
+confusion matrix visualisations for a binary 'isInsect' classifier.
+
+Inputs:
+    - A folder containing a CSV file with prediction results.
+    - The CSV file must include the columns:
+        'isInsect_groundTruth' and 'predicted_class'
+
+Outputs:
+    - Printed confusion matrix values and accuracy score
+    - Matplotlib and Seaborn visualisation of the confusion matrix
+
+Note:
+    Update 'csv_root_dataset' to the folder containing your CSV file,
+    or pass it as a parameter if you modified the script accordingly.
+"""
+
 import pandas as pd
 from sklearn.metrics import confusion_matrix
 import numpy as np
@@ -7,9 +25,13 @@ from sklearn.metrics import accuracy_score
 import matplotlib.pyplot as plt
 from sklearn.metrics import ConfusionMatrixDisplay
 import seaborn as sns
+import argparse
 
 # path to csv
-csv_root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/benchmarks/prodTest1/"
+parser = argparse.ArgumentParser()
+parser.add_argument("csv_root_dataset", help="Path to folder containing the CSV")
+args = parser.parse_args()
+csv_root_dataset = args.csv_root_dataset
 
 # path to csv file with list of all desired images
 # checking if the file exists
