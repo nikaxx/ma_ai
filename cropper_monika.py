@@ -22,16 +22,34 @@ try:
     from PIL import Image, ExifTags, ImageOps
 except ImportError:
     import Image
+import argparse
 
-
-isInsect_model_path = "/home/monika/Documents/PythonProjects/yolov5/output/models/aima_nn/isInsect_20220303.pth"
-cropper_model_path = "/home/monika/Documents/PythonProjects/yolov5/output/models/aima_nn/cropper.pth"
+# paths from command line
+parser = argparse.ArgumentParser()
+parser.add_argument(
+    "root_dataset",
+    help="Path to dataset folder (must contain an 'images' subfolder)",
+)
+parser.add_argument(
+    "isInsect_model_path",
+    help="Path to isInsect model .pth file",
+)
+parser.add_argument(
+    "cropper_model_path",
+    help="Path to cropper model .pth file",
+)
+args = parser.parse_args()
 
 # path to dataset
-root_dataset = root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/benchmarks/prodTest1/"
+root_dataset = args.root_dataset.rstrip("/") + "/"
 
 # path to transformed images
-root_images = root_dataset + "images"
+root_images = root_dataset + "images/"
+
+# model paths
+isInsect_model_path = args.isInsect_model_path
+cropper_model_path = args.cropper_model_path
+
 
 # PIL library exif checking and correcting orientation
 # is Insect is using PIL to open image 
