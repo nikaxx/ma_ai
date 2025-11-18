@@ -19,6 +19,7 @@ import os
 import cv2
 from pathlib import Path
 import pandas as pd
+import argparse
 
 # Convert Pascal_Voc bb to Yolo
 # return x_center, y_center, bbox_width, bbox_height
@@ -86,8 +87,10 @@ def create_text_file(image_id, image_information):
         f.close()
 
 # path to dataset
-#root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/goldQ_2023_v2/ma/"
-root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/challenge_23v0.1-rc_baseline/public_train/"
+parser = argparse.ArgumentParser()
+parser.add_argument("root_dataset", help="Path to dataset folder")
+args = parser.parse_args()
+root_dataset = args.root_dataset
 
 # path to images
 root_images = root_dataset + "images/"
