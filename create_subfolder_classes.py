@@ -10,6 +10,7 @@ from PIL import Image, ExifTags, ImageOps
 import shutil
 from PIL.ExifTags import TAGS 
 from pathlib import Path
+import argparse
 
 def copy_image_and_label(original_image_file, image_label_file):
 
@@ -86,7 +87,12 @@ def read_mosquito_class(my_file):
     return result
 
 # path to dataset
-root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/goldQ_2023_v2/ma_and_internet/"
+parser = argparse.ArgumentParser()
+parser.add_argument("root_dataset", help="Path to dataset folder")
+parser.add_argument("selected_images", help="Path to output folder where selected images and labels will be copied")
+
+args = parser.parse_args()
+root_dataset = args.root_dataset.rstrip("/") + "/"
 
 # path to images
 root_images = root_dataset + "images/"
@@ -96,7 +102,7 @@ species_labels = root_dataset + "labels/"
 
 
 # path to selected_images folder
-selected_images = "/home/monika/datasets_not_sync/datasets_for_manipulations/goldQ_2023_v2/ma_and_internet_species/"
+selected_images = args.selected_images.rstrip("/") + "/"
 
 # create images folder inside selected_images folder
 selected_images_images = os.path.join(selected_images, "images")
