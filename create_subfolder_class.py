@@ -7,6 +7,7 @@ import os
 import shutil
 from pathlib import Path
 import pandas as pd
+import argparse
 
 # get key from dictionary by given value 
 def get_key_by_value_dict(expert_class):
@@ -48,14 +49,18 @@ def prepare_image_class_coded(original_image):
 
 
 # path to dataset
-root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/_2023/"
+parser = argparse.ArgumentParser()
+parser.add_argument("root_dataset", help="Path to dataset folder")
+args = parser.parse_args()
+root_dataset = args.root_dataset.rstrip("/") + "/"     # ensure trailing slash
+
 
 # path to images
 root_images = root_dataset + "ma/"
 
 
 # path to csv file with list of all desired images and its labels
-labels_file = "/home/monika/datasets_not_sync/datasets_for_manipulations/_2023/labels/labels.csv"
+labels_file = "labels/labels.csv"
 
 # loading labels.csv to dataframe
 results_ma_file_path = os.path.join(root_dataset, labels_file)
