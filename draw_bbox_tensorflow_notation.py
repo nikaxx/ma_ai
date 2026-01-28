@@ -22,6 +22,7 @@ import cv2
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
 import pandas as pd
+import argparse
 
 def visualize_bounding_box(image_path, boxes):
     # Load the image
@@ -76,9 +77,16 @@ def load_bounding_boxes(label_dataframe):
     return bbox_dict
 
 if __name__ == "__main__":
-    # Path to dataset
-    root_dataset = "/home/monika/Documents/Zenodo/to send/mosquito_dataset_ai_v1/"
-
+    # paths from command line
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+    "root_dataset",
+    help="Path to dataset folder (must contain an 'images' subfolder)",
+    )
+    args = parser.parse_args()
+    # path to dataset
+    root_dataset = args.root_dataset.rstrip("/") + "/"
+ 
     # Path to images
     root_images = root_dataset + "images/"
 
