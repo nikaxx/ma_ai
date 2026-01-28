@@ -78,8 +78,8 @@ def visualize_random_images_with_bboxes(image_folder, label_folder, num_images=3
             print(f'Exception: {e}!')
 
 # Example usage
-image_folder = "/home/monika/Documents/jae_beca/Conexion-BCB/datasets/mosquito_dataset_v1/images/"
-label_folder = "/home/monika/Documents/jae_beca/Conexion-BCB/datasets/mosquito_dataset_v1/labels/"
+image_folder = "/images/"
+label_folder = "/labels/"
 visualize_random_images_with_bboxes(image_folder, label_folder, num_images=10
                                     
                                     )
