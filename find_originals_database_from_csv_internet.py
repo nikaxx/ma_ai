@@ -5,19 +5,40 @@ import os
 import csv
 from pathlib import Path
 import shutil
+import argparse
+
+
+# paths from command line
+parser = argparse.ArgumentParser()
+parser.add_argument(
+"root_dataset",
+help="Path to dataset folder (must contain an 'images' subfolder)",
+)
+parser.add_argument(
+"dst_ma_folder",
+help="Path to dst ma folder",
+)
+parser.add_argument(
+"csv_root_dataset",
+help="Path to csv root dataset",
+)
+
+
+
+args = parser.parse_args()
 
 # path to dataset from the app
-root_dataset = "/home/webuser/webapps/tigaserver/media/tigapics/" #ma server
+root_dataset = args.root_dataset.rstrip("/") + "/"
 
 # path to destination temp folder in ma server
-dst_ma_folder = Path("/home/mfalk/temp_database_originals/")
+dst_ma_folder = Path(args.dst_ma_folder.rstrip("/") + "/")
 
 # path to csv file with list of all desired images
 # checking if the file exists
 csv_file_name = "off_topic.csv"
 
 # path to dataset
-csv_root_dataset = "/home/mfalk/benchmark"
+csv_root_dataset = args.csv_root_dataset.rstrip("/") + "/"
 
 list_of_filenames = []
 
