@@ -1,6 +1,7 @@
 import cv2
 import os
 from PIL import Image, ExifTags
+import argparse
 
 # returns height (rows) and width (columns)
 # in that order
@@ -172,9 +173,16 @@ def crop_image(original_image_file, bbox):
     return cropped_image_temp
 
 # path to dataset
-#root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/goldQ_2023_v2/ma/"
-#root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/challenge_23v0.1-rc_baseline_full/private_test/"
-root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/temp/"
+# paths from command line
+parser = argparse.ArgumentParser()
+parser.add_argument(
+"root_dataset",
+help="Path to dataset folder (must contain an 'images' subfolder)",
+)
+args = parser.parse_args()
+# path to dataset
+root_dataset = args.root_dataset.rstrip("/") + "/"
+
 
 # path to images
 root_images = root_dataset + "images/"
