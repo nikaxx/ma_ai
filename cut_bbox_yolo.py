@@ -2,6 +2,7 @@
 # Bounding boxes are in YOLO v5 Pytorch format
 import cv2
 import os
+import argparse
 
 # create new image name for cropped image
 # there can be more bounding boxes hence
@@ -99,7 +100,16 @@ def find_bboxes(original_image, image_id):
     return boxes
 
 # path to dataset
-root_dataset = "/home/monika/Documents/datasets/datasets_for_manipulations/goldQ_2022/"
+# paths from command line
+parser = argparse.ArgumentParser()
+parser.add_argument(
+"root_dataset",
+help="Path to dataset folder (must contain an 'images' subfolder)",
+)
+args = parser.parse_args()
+# path to dataset
+root_dataset = args.root_dataset.rstrip("/") + "/"
+
 
 # path to images
 root_images = root_dataset + "images/"
