@@ -16,6 +16,7 @@ import csv
 from timeit import default_timer as timer
 from torchvision import transforms
 import pandas as pd
+import argparse
 
 try:
     from PIL import Image, ExifTags, ImageOps
@@ -208,8 +209,30 @@ def write_row_to_csv(row):
         wr = csv.writer(f)
         wr.writerow(row)
 
+# paths from command line
+parser = argparse.ArgumentParser()
+
+parser.add_argument(
+"root_dataset",
+help="Path to dataset folder (must contain an 'images' subfolder)",
+)
+
+parser.add_argument(
+"csv_root_dataset",
+help="Path to local csv file",
+)
+
+parser.add_argument(
+"isInsect_model_path",
+help="Path to isInsect model",
+)
+args = parser.parse_args()
+
+
+
+
 # path to dataset
-root_dataset = root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/benchmarks/prodTest1/"
+root_dataset = args.root_dataset.rstrip("/") + "/"
 
 # path to transformed images
 root_images = root_dataset + "images/"
@@ -218,7 +241,7 @@ root_images = root_dataset + "images/"
 species_labels = root_dataset + "labels/"
 
 # path to csv
-csv_root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/csv/benchmarks/"
+csv_root_dataset = args.csv_root_dataset.rstrip("/") + "/"
 
 # path to csv file with list of all desired images
 # checking if the file exists
@@ -262,7 +285,7 @@ rows = []
 
 
 # Trained recognition model path
-isInsect_model_path = "/home/monika/Documents/PythonProjects/yolov5/output/models/aima_nn/isInsect_20220303.pth"
+isInsect_model_path = args.isInsect_model_path.rstrip("/") + "/"
 # isInsectModel
 is_insectModel = isInsect()
 

@@ -14,6 +14,7 @@ from timeit import default_timer as timer
 from torchvision import transforms
 import pandas as pd
 import shutil
+import argparse
 try:
     from PIL import Image, ExifTags, ImageOps
 except ImportError:
@@ -216,8 +217,23 @@ def write_row_to_csv(row):
         wr = csv.writer(f)
         wr.writerow(row)
 
+# paths from command line
+parser = argparse.ArgumentParser()
+parser.add_argument(
+"root_dataset",
+help="Path to dataset folder (must contain an 'images' subfolder)",
+)
+
+parser.add_argument(
+"isInsect_model_path",
+help="Path to isInsect model",
+)
+args = parser.parse_args()
+
+
 # path to dataset
-root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/challenge_23v0.1-rc_baseline_full/private_test/"
+root_dataset = args.root_dataset.rstrip("/") + "/"
+
 
 # path to transformed images
 root_images = root_dataset + "images/"
@@ -269,7 +285,7 @@ rows = []
 
 
 # Trained recognition model path
-isInsect_model_path = "/home/monika/Documents/models/aima_nn/isInsect_20220303.pth"
+isInsect_model_path = args.isInsect_model_path.rstrip("/") + "/"
 # isInsectModel
 is_insectModel = isInsect()
 
