@@ -8,29 +8,43 @@ import os
 import csv
 from pathlib import Path
 import shutil
+import argparse
 
-#from dbConnect import dbConnect
 import pandas as pd
 
-#dbConn = dbConnect.connect()
-# df_photo = pd.read_sql('''select * from tigaserver_app_photo''', dbConn)
-# df_photo['imgRef'] = df_photo.photo.apply(lambda x: x.split('/')[-1].split('.')[0])
-# df_iascore = pd.read_sql('''select * from tigaserver_app_iascore''', dbConn)
 
-# dbConnect.disconnect(dbConn)
+# paths from command line
+parser = argparse.ArgumentParser()
+
+parser.add_argument(
+"root_dataset",
+help="Path to dataset folder (must contain an 'images' subfolder)",
+)
+
+parser.add_argument(
+"dst_ma_folder",
+help="Path path to destination temp folder in ma server",
+)
+
+parser.add_argument(
+"local_root_dataset",
+help="Path to local rooth dataset",
+)
+
+args = parser.parse_args()
 
 # path to dataset from the app
-root_dataset = "/home/webuser/webapps/tigaserver/media" #ma server
+root_dataset = args.root_dataset.rstrip("/") + "/"
 
 # path to destination temp folder in ma server
-dst_ma_folder = Path("/home/mfalk/temp_golq_originals/")
+dst_ma_folder = Path(args.dst_ma_folder.rstrip("/") + "/")
 
 # path to csv file with list of all desired images
 # checking if the file exists
 csv_file_name = "results_ma.csv"
 
 # path to dataset
-local_root_dataset = "/home/monika/Documents/datasets/datasets_for_manipulations/goldQ_2023/goldQ_2023_analitics/"
+local_root_dataset = args.local_root_dataset.rstrip("/") + "/"
 
 list_of_filenames = []
 
@@ -64,7 +78,7 @@ for image_file_name in list_of_filenames:
     try:
         # find id of an image by image file name
         photo_id_number = 1
-        raw_image_file_name = "tigapics/fffee184-69c1-4e3d-8dfa-3060ae571dae.jpg"
+        raw_image_file_name = "sample.jpg"
         # photo_id_number = df_photo.loc[df_photo.imgRef == image_file_name.split('.')[0]].id.item()
         # raw_image_file_name = df_photo.loc[df_photo.imgRef == image_file_name.split('.')[0]].photo.item()
         if (photo_id_number):
