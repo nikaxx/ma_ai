@@ -4,6 +4,7 @@ from pathlib import Path
 from PIL import Image, ExifTags, ImageOps
 import imageio.v3 as iio
 import torchvision
+import argparse
 
 # returns height (rows) and width (columns)
 # in that order
@@ -15,7 +16,15 @@ def get_image_shape(original_image):
 
 
 # path to dataset
-root_dataset = "/home/monika/Documents/datasets/datasets_for_manipulations/temp_images_raw/"
+# paths from command line
+parser = argparse.ArgumentParser()
+parser.add_argument(
+"root_dataset",
+help="Path to dataset folder (must contain an 'images' subfolder)",
+)
+args = parser.parse_args()
+# path to dataset
+root_dataset = args.root_dataset.rstrip("/") + "/"
 
 # path to images
 root_images = root_dataset + "images/"
