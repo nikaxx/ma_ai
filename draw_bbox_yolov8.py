@@ -12,6 +12,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
 from pathlib import Path
+import argparse
 
 # pip install opencv-python-headless pandas
 
@@ -81,8 +82,20 @@ def load_bounding_boxes(label_dataframe):
 
 if __name__ == "__main__":
 
+    # paths from command line
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+    "root_dataset",
+    help="Path to dataset folder (must contain an 'images' subfolder)",
+    )
+    parser.add_argument(
+    "csv_file_path",
+    help="Path to the CSV file containing bounding box annotations",
+    )
+    args = parser.parse_args()
+    
     # Path to dataset
-    root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/dataset_for_David/mosquito_comp_vision/"
+    root_dataset = args.root_dataset.rstrip("/") + "/"
 
     # Path to images
     #root_images = root_dataset + "images/"
@@ -93,7 +106,7 @@ if __name__ == "__main__":
     all_images = os.listdir(root_images)
     print(f"Total images: {len(all_images)}")
 
-    csv_file_path = "/home/monika/datasets_not_sync/datasets_for_manipulations/dataset_for_David/csvs/"
+    csv_file_path = args.csv_file_path.rstrip("/") + "/"
     csv_file = "koreicus.csv"  
     csv_file_path = os.path.join(csv_file_path, csv_file)
 
