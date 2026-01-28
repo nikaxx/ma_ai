@@ -8,22 +8,37 @@ import os
 import csv
 from pathlib import Path
 import shutil
-
+import argparse
 from dbConnect import dbConnect
 import pandas as pd
 
 dbConn = dbConnect.connect()
-df_photo = pd.read_sql('''select * from tigaserver_app_photo''', dbConn)
+df_photo = pd.read_sql('''select * from tablenamephotos''', dbConn)
 df_photo['imgRef'] = df_photo.photo.apply(lambda x: x.split('/')[-1].split('.')[0])
-df_iascore = pd.read_sql('''select * from tigaserver_app_iascore''', dbConn)
+df_iascore = pd.read_sql('''select * from tablenameiascore''', dbConn)
 
 dbConnect.disconnect(dbConn)
 
 # path to dataset from the app
-root_dataset = "/home/webuser/webapps/tigaserver/media" #ma server
+# paths from command line
+parser = argparse.ArgumentParser()
+parser.add_argument(
+"root_dataset",
+help="Path to dataset folder (must contain an 'images' subfolder)",
+)
+
+parser.add_argument(
+"dst_ma_folder",
+help="Path to destination temp folder in ma server",
+)
+
+args = parser.parse_args()
+# path to dataset
+root_dataset = args.root_dataset.rstrip("/") + "/"
+
 
 # path to destination temp folder in ma server
-dst_ma_folder = Path("/home/mfalk/temp_golq_originals/")
+dst_ma_folder = Path(args.dst_ma_folder.rstrip("/") + "/")
 
 # path to csv file with list of all desired images
 # checking if the file exists
