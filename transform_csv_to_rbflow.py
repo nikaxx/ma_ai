@@ -8,13 +8,23 @@
 import os
 import pandas as pd
 from pathlib import Path
-
+import argparse
 
 if __name__ == "__main__":
 
     # Path to csv file from Mosquito Alert
 
-    root_csv_file_path = "/home/monika/datasets_not_sync/datasets_for_manipulations/dataset_for_David/csvs/"
+    # paths from command line
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+    "root_csv_file_path",
+    help="Path to the root CSV file",
+    )
+    args = parser.parse_args()
+    
+    # path to dataset
+    root_csv_file_path = args.root_csv_file_path.rstrip("/") + "/"
+
     input_csv_file_name = "reritja.csv" 
     input_csv_file_path = os.path.join(root_csv_file_path, input_csv_file_name)
     
