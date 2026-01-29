@@ -17,7 +17,7 @@ import cv2
 import csv
 from timeit import default_timer as timer
 from difflib import SequenceMatcher
-
+import argparse
 from matplotlib import pyplot as plt
 import numpy as np
 import glob
@@ -144,10 +144,22 @@ def write_row_to_csv(row):
         wr.writerow(row)
 
 
+# paths from command line
+parser = argparse.ArgumentParser()
+
+parser.add_argument(
+"root_dataset",
+help="Path to dataset folder (must contain an 'images' subfolder)",
+)
+
+parser.add_argument(
+"trained_model_pretrained",
+help="Path to trained model",
+)
+args = parser.parse_args()
+
 # path to upladed set of photos or to a single photo
-root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/temp/"
-#root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/self_made_photos/Monika/culex/"
-#root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/self_made_photos/Mig/"
+root_dataset = args.root_dataset.rstrip("/") + "/"
 
 # path to transformed images
 root_images = root_dataset + "images/"
@@ -168,13 +180,13 @@ rows = []
 
 # latest model trained on all classes
 # different dataset split 90%/10%/0
-#trained_model_pretrained = "/home/monika/Documents/models/exp27/best_exp27.pt"
+#trained_model_pretrained = "path/to/your/model/best_model.pt"
 
 # species only (model trained on dataset with six classes only, no blurred, no other species)
-#trained_model_pretrained = "/home/monika/Documents/models/exp28/best_exp28.pt"
+#trained_model_pretrained = "/path/to/your/model/best_species_only.pt"
 
 # yolov5 challenge trained baseline
-trained_model_pretrained = "/home/monika/Documents/models/exp11_yolov5_baseline/best_exp11.pt"
+trained_model_pretrained = args.trained_model_pretrained.strip("/") + "/"
 
 # Load Custom Model
 
@@ -189,7 +201,7 @@ yolov5_model = torch.hub.load('ultralytics/yolov5', 'custom', path = trained_mod
 
 
 # after succesfull loading should have info like that:
-# Downloading: "https://github.com/ultralytics/yolov5/zipball/master" to /home/monika/.cache/torch/hub/master.zip
+# Downloading: "https://github.com/ultralytics/yolov5/zipball/master" to /path
 # YOLOv5 🚀 2023-6-7 Python-3.10.6 torch-2.0.0+cu117 CPU
 
 # Fusing layers... 

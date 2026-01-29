@@ -15,7 +15,7 @@ import cv2
 import csv
 from timeit import default_timer as timer
 from difflib import SequenceMatcher
-
+import argparse
 from matplotlib import pyplot as plt
 import numpy as np
 import glob
@@ -140,9 +140,22 @@ def write_row_to_csv(row):
         wr = csv.writer(f)
         wr.writerow(row)
 
+# paths from command line
+parser = argparse.ArgumentParser()
+
+parser.add_argument(
+"root_dataset",
+help="Path to dataset folder (must contain an 'images' subfolder)",
+)
+
+parser.add_argument(
+"trained_model_pretrained",
+help="Path to trained model",
+)
+args = parser.parse_args()
 
 # path to upladed set of photos or to a single photo
-root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/challenge_23v0.1-rc_baseline_full/private_test/"
+root_dataset = args.root_dataset.rstrip("/") + "/"
 
 # path to chosen images images
 root_images = root_dataset + "temp_images/"
@@ -161,7 +174,7 @@ corr_percentage = 0
 rows = []
 
 # yolov5 challenge trained baseline for AICrowd purpose
-trained_model_pretrained = "/home/monika/Documents/models/exp11_yolov5_baseline/best_exp11.pt"
+trained_model_pretrained = args.trained_model_pretrained.strip("/") + "/"
 
 # Load Custom Model
 
@@ -169,7 +182,7 @@ trained_model_pretrained = "/home/monika/Documents/models/exp11_yolov5_baseline/
 yolov5_model = torch.hub.load('ultralytics/yolov5', 'custom', path = trained_model_pretrained, force_reload = True)
 
 # after succesfull loading should have info like that:
-# Downloading: "https://github.com/ultralytics/yolov5/zipball/master" to /home/monika/.cache/torch/hub/master.zip
+# Downloading: "https://github.com/ultralytics/yolov5/zipball/master" to /path
 # YOLOv5 🚀 2023-6-7 Python-3.10.6 torch-2.0.0+cu117 CPU
 
 # Fusing layers... 
