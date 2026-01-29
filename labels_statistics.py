@@ -1,3 +1,9 @@
+# Usage:
+#   python labels_statistics.py /path/to/annotations.csv [--txt-folder /path/to/txts] [--class-column COLUMN]
+# Description:
+#   Reads a CSV of annotations and prints per-class counts. Optionally scans a folder
+#   of YOLO .txt files to count class IDs. No hardcoded paths; supply files/folders via CLI.
+
 import os
 import csv
 from collections import defaultdict
