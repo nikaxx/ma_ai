@@ -51,13 +51,11 @@ processor = OwlViTProcessor.from_pretrained("google/owlvit-base-patch32")
 
 #Preprocess input image and text queries
 
-# Download sample image
-# image = imread("/home/monika/Documents/tempImages/astronaut.png")
-# image = Image.fromarray(np.uint8(image)).convert("RGB")
+
 
 #image.show()
 
-# image2 = imread("/home/monika/Documents/tempImages/cat1.jpg")
+
 #imshow(image2)
 # plt.show()
 

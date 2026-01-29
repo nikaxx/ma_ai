@@ -16,7 +16,7 @@ from matplotlib import font_manager
 
 processor = OwlViTProcessor.from_pretrained("google/owlvit-base-patch32")
 model = OwlViTForObjectDetection.from_pretrained("google/owlvit-base-patch32")
-#http://webserver.mosquitoalert.com/media/tigapics/f8b7575c-f497-450f-bd93-9c329b1d85e4.jpg
+
 url = "http://webserver.mosquitoalert.com/media/tigapics/f8b7575c-f497-450f-bd93-9c329b1d85e4.jpg"
 image = Image.open(requests.get(url, stream=True).raw)
 
