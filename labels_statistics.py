@@ -1,6 +1,7 @@
 import os
 import csv
 from collections import defaultdict
+import argparse
 
 def summarize_annotations_from_csv(csv_file, class_column_name):
     """
@@ -48,7 +49,17 @@ def print_summary(class_counts, total_count):
 
 def main():
     # Set the paths to your annotation files
-    csv_file = "/home/monika/datasets_not_sync/datasets_originalv2/AIchallenge/challenge_v2_not_final_version/super_private/private_v2.csv"
+
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+    "csv_file",
+    help="Path to dataset csv_file",
+    )
+    args = parser.parse_args()
+
+    # paths from command line
+    csv_file = args.csv_file.rstrip("/") + "/"
     class_column_name = "aimaClass"
     txt_folder = "/path/to/txt_annotations"  # Replace with the path to your folder containing YOLO txt files
 
