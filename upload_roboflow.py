@@ -9,6 +9,7 @@
 import os
 import requests
 from roboflow import Roboflow
+import argparse
 
 """
 Function for upladong images and annotations into Roboflow account
@@ -69,13 +70,13 @@ def upload_to_roboflow(images_folder, labels_folder):
     print(f"Total labels: {total_labels}, total labels uploaded: {labels_uploaded_counter}")
     
 # Initialization of Roboflow with APi key
-rf = Roboflow(api_key="wgSm3aJ793ar7xHiB9EH")
+rf = Roboflow(api_key="apikey_here")
 
 # Connetion to Roboflow workspace 
-workspace = rf.workspace("mosquitoalert")
+workspace = rf.workspace("workspace_name_here")
 
 # Connection to Roboflow project
-project = workspace.project("mosquitoes_computer_vision")
+project = workspace.project("project_name_here")
 
 
 if __name__ == "__main__":
@@ -83,8 +84,21 @@ if __name__ == "__main__":
     # Images and labels folder paths:
 
     # starts with koreicus 197 images
+    parser = argparse.ArgumentParser()
 
-    images_folder = "/home/monika/datasets_not_sync/datasets_for_manipulations/dataset_for_David/images_folder/images_koreicus/"
-    labels_folder = "/home/monika/datasets_not_sync/datasets_for_manipulations/dataset_for_David/labels_folder/labels_koreicus/"
+    parser.add_argument(
+    "images_folder",
+    help="Path to images_folder",
+    )
+    parser.add_argument(
+    "labels_folder",
+    help="Path to labels folder",
+    )
 
+    args = parser.parse_args()
+
+    images_folder = args.images_folder.rstrip("/") + "/"
+    labels_folder = args.labels_folder.rstrip("/") + "/"
+
+   
     upload_to_roboflow(images_folder, labels_folder)

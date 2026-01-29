@@ -15,6 +15,7 @@ from pathlib import Path
 import requests
 import pandas as pd
 from roboflow import Roboflow
+import argparse
 
 """
 Function for upladong images and annotations into Roboflow account
@@ -124,14 +125,14 @@ def upload_to_roboflow(images_folder, labels_df):
     print(f"Total labels: {total_labels}, total labels uploaded: {labels_uploaded_counter}")
     
 # Initialization of Roboflow with APi key
-rf = Roboflow(api_key="wgSm3aJ793ar7xHiB9EH")
+rf = Roboflow(api_key="apikey_here")
 
 # Connetion to Roboflow workspace 
-workspace = rf.workspace("mosquitoalert")
+workspace = rf.workspace("workspace_name_here")
 
 # Connection to Roboflow project
-project = workspace.project("mosquitoes_comp_vision")
-#project = workspace.project("classification_dataset-ottk5")
+project = workspace.project("project_name_here")
+
 
 
 
@@ -140,17 +141,31 @@ if __name__ == "__main__":
     # Images and labels folder paths:
 
     #  japonicus 528 images
+    # paths from command line
+    parser = argparse.ArgumentParser()
 
-    #images_folder = "/home/monika/datasets_not_sync/datasets_for_manipulations/dataset_for_David/images_folder/images_japonicus/"
-    #images_folder = "/home/monika/datasets_not_sync/datasets_for_manipulations/dataset_for_David/images_folder/images_gold_dataset2023_cropped_resized/"
-    images_folder = "/home/monika/datasets_not_sync/datasets_for_manipulations/dataset_for_David/images_folder/reritja/"
-    
-    csv_file_folder = "/home/monika/datasets_not_sync/datasets_for_manipulations/dataset_for_David/csvs/"
-    #csv_file = "_2023_tensorflow_notation.csv"  
+    parser.add_argument(
+    "images_folder",
+    help="Path to images_folder",
+    )
+    parser.add_argument(
+    "csv_file_folder",
+    help="Path to csv file folder",
+    )
+    parser.add_argument(
+    "temp_folder",
+    help="Path to temporary folder",
+    )
+    args = parser.parse_args()
+
+    images_folder = args.images_folder.rstrip("/") + "/"
+
+    csv_file_folder = args.csv_file_folder.rstrip("/") + "/"
+
     csv_file = "reritja_tensorflow_notation.csv" 
     csv_file_path = os.path.join(csv_file_folder, csv_file)
 
-    temp_folder = "/home/monika/datasets_not_sync/datasets_for_manipulations/dataset_for_David/temp/"
+    temp_folder = args.temp_folder.rstrip("/") + "/"
 
     # loading the CSV with annotations to dataframe
     results_csv_file = Path(csv_file_path)
