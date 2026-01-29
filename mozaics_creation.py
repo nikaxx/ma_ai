@@ -82,9 +82,9 @@ def display_images(selected_images, image_folder, class_names):
 
 def main():
     # Set the paths to your annotation files and image folder
-    txt_folder = "/home/monika/Documents/jae_beca/Conexion-BCB/to send/mosquito_dataset_v1/labels"  # Replace with the path to your folder containing YOLO txt files
-    image_folder = "/home/monika/Documents/jae_beca/Conexion-BCB/to send/mosquito_dataset_v1/images"  # Replace with the path to your folder containing images
-    output_folder = "/home/monika/Documents/jae_beca/Conexion-BCB/mozaics"  # Replace with the path to your output folder
+    txt_folder = "/home/path/labels"  # Replace with the path to your folder containing YOLO txt files
+    image_folder = "/home/path/images"  # Replace with the path to your folder containing images
+    output_folder = "/home/path/mozaics"  # Replace with the path to your output folder
     class_names = ["aegypti", "japonicus", "koreicus"]  # Replace with your actual class names
 
     # Load annotations
