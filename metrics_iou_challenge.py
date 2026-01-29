@@ -14,6 +14,7 @@ import os
 import matplotlib.pyplot as plt
 from sklearn.metrics import ConfusionMatrixDisplay
 import seaborn as sns
+import argparse
 
 # calculate Intersection over Union (IoU) for object detection
 def intesection_over_union(gt_bbox, prd_bbox):
@@ -59,15 +60,30 @@ class_labels = {
 }
 
 # path to gound truth csv
-#csv_gt_root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/challenge_23v0.1-rc_baseline_full/public_test/"
-csv_gt_root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/challenge_23v0.1-rc_baseline_full/private_test/"
+# paths from command line
+parser = argparse.ArgumentParser()
+
+parser.add_argument(
+"csv_gt_root_dataset",
+help="Path to dataset csv_gt_root_dataset",
+)
+
+parser.add_argument(
+"csv_pred_root_dataset",
+help="Path to dataset csv_pred_root_dataset",
+)
+
+args = parser.parse_args()
+
+
+csv_gt_root_dataset = args.csv_gt_root_dataset.rstrip("/") + "/"
 
 # path to csv file with ground truth
 #csv_gt_file_name = "public_test.csv"
 csv_gt_file_name = "private_test.csv"
 
 # path to predicted values csv
-csv_pred_root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/challenge_23v0.1-rc_baseline_full/private_test/"
+csv_pred_root_dataset = args.csv_pred_root_dataset.rstrip("/") + "/"
 
 # path to csv file with predicted values
 csv_pred_file_name = "baseline_predicted_results.csv"
