@@ -4,9 +4,17 @@
 import os
 import csv
 from pathlib import Path
+import argparse
 
+# paths from command line
+parser = argparse.ArgumentParser()
+parser.add_argument(
+"root_dataset",
+help="Path to dataset folder (must contain an 'images' subfolder)",
+)
+args = parser.parse_args()
 # path to dataset
-root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/goldQ_2023_v2/"
+root_dataset = args.root_dataset.rstrip("/") + "/"
 
 # path to images from Mosquito Alert
 ma_folder = root_dataset + "cropped_images_ma/"
