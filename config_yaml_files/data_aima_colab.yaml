@@ -2,9 +2,9 @@
 #val: ../valid/images
 #path: ../data  # dataset root dir
 
-train: /content/drive/MyDrive/aima/mosquito_gold/train/images
-test: /content/drive/MyDrive/aima/mosquito_gold/test/images
-val: /content/drive/MyDrive/aima/mosquito_gold/valid/images
+train: /path/train/images
+test: /pathimages
+val: /path/valid/images
 
 nc: 4
 names: ['blurred', 'Albopictus', 'Culex', 'Other']

@@ -8,7 +8,7 @@
 
 
 # Train/val/test sets as 1) dir: path/to/imgs, 2) file: path/to/imgs.txt, or 3) list: [path/to/imgs1, path/to/imgs2, ..]
-path: ../../vdata/yolo/ma_split  # dataset root dir
+path: ../path/ma_split  # dataset root dir
 
 train: train/images
 test: test/images
@@ -17,8 +17,6 @@ val: valid/images
 nc: 8
 names: ['aegypti', 'albopictus', 'anopheles', 'culex', 'culiseta', 'japonicus-koreicus', 'other_species', 'xblurred']
 
-# train: /home/monika/Documents/PythonProjects/yolo/datasets/mosquito_gold/train/images
-# test: /home/monika/Documents/PythonProjects/yolo/datasets/mosquito_gold/test/images
-# val: /home/monika/Documents/PythonProjects/yolo/datasets/mosquito_gold/valid/images
+
 
  
