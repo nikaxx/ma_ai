@@ -9,6 +9,7 @@ import shutil
 from pathlib import Path
 import pandas as pd
 import csv
+import argparse
 
 # copy image to the designated folder
 def copy_image(original_image_file, image_class_name):
@@ -64,15 +65,29 @@ class_labels = {
     "japonicus/koreicus": 5
 }
 
+# paths from command line
+parser = argparse.ArgumentParser()
+parser.add_argument(
+"root_dataset",
+help="Path to dataset folder (must contain an 'images' subfolder)",
+)
+
+parser.add_argument(
+"labels_file",
+help="Path to the labels CSV file",
+)
+
+args = parser.parse_args()
+
 # path to dataset
-root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/downloaded_fromAICrowd/"
+root_dataset = args.root_dataset.rstrip("/") + "/"
 
 # path to images
 root_images = root_dataset + "final/"
 
 
 # path to csv file with list of all desired images and its labels
-labels_file = "/home/monika/datasets_not_sync/datasets_for_manipulations/downloaded_fromAICrowd/phase2_train_v0.csv"
+labels_file = args.labels_file.rstrip("/") + "/"
 
 # loading labels.csv to dataframe
 labels_file_path = os.path.join(root_dataset, labels_file)
