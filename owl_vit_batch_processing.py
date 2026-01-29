@@ -52,12 +52,12 @@ processor = OwlViTProcessor.from_pretrained("google/owlvit-base-patch32")
 #Preprocess input image and text queries
 
 # Download sample image
-image1 = imread("/home/monika/Documents/tempImages/astronaut.png")
+image1 = imread("/path/astronaut.png")
 # image = Image.fromarray(np.uint8(image)).convert("RGB")
 
 #image.show()
 
-image2 = imread("/home/monika/Documents/tempImages/coffee.png")
+image2 = imread("/path/coffee.png")
 #imshow(image2)
 # plt.show()
 
@@ -75,12 +75,12 @@ print(f"device: {device}")
 # Print response: "device: cpu"
 
 # first image of a mosquito
-image3 = imread("/home/monika/challenge_23_v1/images/0140ec35-65d8-4906-a111-8084bc3d2060.jpeg")
+image3 = imread("/home/path/image1.jpeg")
 # image3 = Image.fromarray(np.uint8(image3)).convert("RGB")
 # image3.show()
 
 # second image of a mosquito
-image4 = imread("/home/monika/challenge_23_v1/images/019d3740-481b-4198-80d1-a668dcb4df4f.jpeg")
+image4 = imread("/home/path/image2.jpeg")
 # image4 = Image.fromarray(np.uint8(image4)).convert("RGB")
 # image4.show()
 

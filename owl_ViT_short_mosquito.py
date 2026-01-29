@@ -20,7 +20,7 @@ model.to(device)
 texts = [["a photo of a mosquito", "a photo of a hand", "a photo of a human nail", "a photo of an insect"]]
 
 # url = "http://images.cocodataset.org/val2017/000000039769.jpg"
-image = imread("/home/monika/datasets_not_sync/datasets_for_manipulations/challenge_phase1_owl_vit_testing/public_train/images/0a76be38-856f-4135-8011-5d022bd78ce8.jpeg")
+image = imread("/path/image1.jpeg")
 image = Image.fromarray(np.uint8(image)).convert("RGB")
 image.show()
 #image = Image.open(requests.get(url, stream=True).raw)

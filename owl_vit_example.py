@@ -35,7 +35,7 @@ text_query = "mosquito, insect"
 batch_size = 64
 
 
-images = glob.glob(os.path.join("/home/monika/datasets_not_sync/datasets_for_manipulations/challenge_phase1_owl_vit_testing/public_train10/images", "*"))
+images = glob.glob(os.path.join("/path/images", "*"))
 image_ids = [img_path.split("/")[-1].split(".")[0] for img_path in images]
 
 instances = []
