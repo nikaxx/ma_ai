@@ -16,6 +16,7 @@ import cv2
 import csv
 from timeit import default_timer as timer
 import pandas as pd
+import argparse
 
 try:
     from PIL import Image
@@ -123,8 +124,26 @@ def write_row_to_csv(row):
         wr.writerow(row)
 
 
-# path to dataset
-root_dataset = root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/benchmarks/prodTest1/"
+# paths from command line
+parser = argparse.ArgumentParser()
+
+parser.add_argument(
+"root_dataset",
+help="Path to dataset folder (must contain an 'images' subfolder)",
+)
+parser.add_argument(
+"csv_root_dataset",
+help="Path to csv root dataset",
+)
+parser.add_argument(
+"trained_model_pretrained",
+help="Path to trained model",
+)
+
+args = parser.parse_args()
+
+# path to dataset 
+root_dataset = args.root_dataset.rstrip("/") + "/"
 
 # path to transformed images
 root_images = root_dataset + "images/"
@@ -133,7 +152,7 @@ root_images = root_dataset + "images/"
 species_labels = root_dataset + "labels/"
 
 # path to csv
-csv_root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/csv/benchmarks/"
+csv_root_dataset = args.csv_root_dataset.rstrip("/") + "/"
 
 # path to csv file with list of all desired images
 # checking if the file exists
@@ -172,8 +191,7 @@ rows = []
 
 # Trained recognition model path
 #trained_model_from_sc = 
-trained_model_pretrained = "/home/monika/Documents/models/exp27/best_exp27.pt"
-#trained_model_pretrained = "/home/monika/Documents/models/exp16/best_exp16.pt"
+trained_model_pretrained = args.trained_model_pretrained.rstrip("/") + "/"
 
 #yolov5_model 
 yolov5_model = torch.hub.load('ultralytics/yolov5', 'custom', path = trained_model_pretrained, force_reload = True)
