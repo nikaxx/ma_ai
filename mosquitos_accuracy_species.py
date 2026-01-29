@@ -15,6 +15,7 @@ import cv2
 import csv
 from timeit import default_timer as timer
 from difflib import SequenceMatcher
+import argparse
 
 try:
     from PIL import Image
@@ -134,8 +135,22 @@ def write_row_to_csv(row):
 #     return similarity_str
 
 # path to dataset
-#root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/goldQ_2023_v2/ma_and_internet_split/test/"
-root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/goldQ_2023_v2/ma_and_internet_split_v2/test/"
+# paths from command line
+parser = argparse.ArgumentParser()
+
+parser.add_argument(
+"root_dataset",
+help="Path to dataset folder (must contain an 'images' subfolder)",
+)
+
+parser.add_argument(
+"trained_model_pretrained",
+help="Path to trained model",
+)
+args = parser.parse_args()
+
+# path to dataset 
+root_dataset = args.root_dataset.rstrip("/") + "/"
 
 # path to transformed images
 root_images = root_dataset + "images/"
@@ -156,8 +171,8 @@ rows = []
 
 # Trained recognition model path
 #trained_model_from_sc = 
-trained_model_pretrained = "/home/monika/Documents/models/exp28/best_exp28.pt"
-#trained_model_pretrained = "/home/monika/Documents/models/exp16/best_exp16.pt"
+trained_model_pretrained = args.trained_model_pretrained.rstrip("/") + "/"
+
 
 #yolov5_model 
 yolov5_model = torch.hub.load('ultralytics/yolov5', 'custom', path = trained_model_pretrained, force_reload = True)
