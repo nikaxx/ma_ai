@@ -53,6 +53,6 @@ def check_exif_data(image_folder):
     return images_with_sensitive_exif_counter
 
 # Example usage
-image_folder = "/home/monika/Documents/jae_beca/Conexion-BCB/datasets/mosquito_dataset_no_exif_long_names/images/"
+image_folder = "path/images/"
 images_with_sensitive_exif_counter = check_exif_data(image_folder)
 print(f"Images with sensitive EXIF data: {images_with_sensitive_exif_counter}")
