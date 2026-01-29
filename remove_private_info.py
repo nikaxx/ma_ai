@@ -17,8 +17,8 @@ import os
 from PIL import Image
 
 # Define directories
-image_directory = "/home/monika/Documents/Zenodo/to send/mosquito_dataset_ai_v1/images/"  # Replace with the folder containing images
-output_directory = "/home/monika/Documents/Zenodo/temp/"  # Replace with the folder to save cleaned images
+image_directory = "/path/images/"  # Replace with the folder containing images
+output_directory = "/path/output/"  # Replace with the folder to save cleaned images
 
 # Ensure the output directory exists
 os.makedirs(output_directory, exist_ok=True)

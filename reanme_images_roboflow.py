@@ -86,8 +86,8 @@ def rename_files(image_folder, label_folder, output_image_folder, output_label_f
         print("All images have an associated label file.")
 
 # Example usage
-image_folder = "/home/monika/Documents/jae_beca/Conexion-BCB/datasets/mosquito_dataset_no_exif_long_names/images/"
-label_folder = "/home/monika/Documents/jae_beca/Conexion-BCB/datasets/mosquito_dataset_no_exif_long_names/labels/"
-output_image_folder = "/home/monika/Documents/jae_beca/Conexion-BCB/datasets/mosquito_dataset_v1/images/"
-output_label_folder = "/home/monika/Documents/jae_beca/Conexion-BCB/datasets/mosquito_dataset_v1/labels/"
+image_folder = "/path/images/"
+label_folder = "/path/labels/"
+output_image_folder = "/path/output/images/"
+output_label_folder = "/path/output/labels/"
 rename_files(image_folder, label_folder, output_image_folder, output_label_folder)
