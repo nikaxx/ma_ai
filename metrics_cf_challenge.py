@@ -16,7 +16,7 @@ from sklearn.metrics import precision_score
 from sklearn.metrics import f1_score
 from sklearn.metrics import confusion_matrix
 from sklearn.metrics import recall_score
-
+import argparse
 
 # classes
 class_labels = {
@@ -29,9 +29,20 @@ class_labels = {
     "no-mosquito":          6
 }
 
+
 # path to result csv
-csv_results_root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/challenge_23v0.1-rc_baseline_full/private_test/"
-#csv_results_root_dataset = "/home/monika/datasets_not_sync/datasets_for_manipulations/challenge_yolov5/public_test/"
+# paths from command line
+parser = argparse.ArgumentParser()
+
+parser.add_argument(
+"csv_results_root_dataset",
+help="Path to dataset csv_results_root_dataset",
+)
+args = parser.parse_args()
+
+# path to dataset
+csv_results_root_dataset = args.csv_results_root_dataset.rstrip("/") + "/"
+
 
 # path to csv file with results
 #csv_results_file_name = "results_challenge.csv"
