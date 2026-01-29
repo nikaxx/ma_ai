@@ -3,11 +3,17 @@
 
 import os
 from pathlib import Path
+import argparse
 
-
+# paths from command line
+parser = argparse.ArgumentParser()
+parser.add_argument(
+    "root_folder",
+    help="Path to the root folder containing images",
+)
+args = parser.parse_args()
 # path to dataset
-root_folder = "/home/monika/datasets_not_sync/datasets_for_manipulations/fromDannyDisk/gbif/"
-
+root_folder = args.root_folder.rstrip("/") + "/"
 
 all_subfolders = os.listdir(root_folder)
 print(f"Total subfolders: {len(all_subfolders)}")
