@@ -1,0 +1,11 @@
+# Data configuration of the YOLOv5 baseline, AIcrowd Mosquito Alert Challenge (2023)
+# Set "path" to the local dataset folder before training.
+
+path: /path/to/challenge_yolov5  # dataset root folder
+
+train: public_train/images  # Round 1 public training set
+val: public_test/images     # Round 1 public test set
+test: private_test/images   # not used during training
+
+nc: 6
+names: ['aegypti', 'albopictus', 'anopheles', 'culex', 'culiseta', 'japonicus-koreicus']
